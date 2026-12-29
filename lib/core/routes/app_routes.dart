@@ -1,0 +1,10 @@
+abstract class AppRoutes {
+  static const kSplash = '/';
+  static const kOnBoarding = '/on_boarding';
+  static const kSignin = '/signin';
+  static const kSignup = '/signup';
+  static const kForgotPassword = '/forgot_password';
+  static const kVerifyCode = '/verify_code';
+  static const kNewPassword = '/new_password';
+  static const kBottomBar = '/bottom_bar';
+}
