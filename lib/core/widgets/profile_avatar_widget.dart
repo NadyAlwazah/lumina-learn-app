@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_images.dart';
@@ -12,10 +14,12 @@ class ProfileAvatarWidget extends StatelessWidget {
   final double?boxWidth;
   final double containerRadius;
   final double photoRadius;
+  final File? selectedImage;
   final LinearGradient?containerGradient;
   final bool isIcon;
-  const ProfileAvatarWidget({super.key, this.onPressed, this.icon=Icons.camera_alt_outlined,required this.boxHeight,required this.boxWidth, this.containerRadius=100, 
-  this.photoRadius=100, this.containerGradient,this.isIcon=true,});
+  const ProfileAvatarWidget({super.key, this.onPressed, this.icon=Icons.camera_alt_outlined,required this.boxHeight,
+  required this.boxWidth, this.containerRadius=100, 
+  this.photoRadius=100, this.containerGradient,this.isIcon=true, this.selectedImage,});
   @override
   Widget build(BuildContext context) {
     return SizedBox(width: boxWidth,height: boxHeight,
@@ -28,13 +32,23 @@ class ProfileAvatarWidget extends StatelessWidget {
             decoration:BoxDecoration(color:AppColors.white,borderRadius: BorderRadius.circular(containerRadius),
           ),width:boxWidth,height: boxHeight,
           child:ClipRRect(borderRadius:BorderRadius.circular(photoRadius),
-          child:Image.asset(AppImages.graphicDesignAdvanced, width: double.infinity,
-          height: double.infinity,
-          fit: BoxFit.cover,),),),),
+          child:selectedImage != null
+    ? Image.file(
+        selectedImage!,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+      )
+    : Image.asset(
+        AppImages.graphicDesignAdvanced,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+      ),),),),
           isIcon?
           Positioned(right:12,bottom:0,
             child: SizedBox(height:AppSize.s34,width:AppSize.s34,child: 
-            InkWell(onTap: () => onPressed,
+            InkWell(onTap: onPressed,
               child: Container(decoration: BoxDecoration(color:AppColors.white,borderRadius:BorderRadius.circular(containerRadius)
               ),padding:AppPadding.photoAvatarPadding,
               child:CircleIcon( 

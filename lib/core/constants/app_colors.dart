@@ -76,4 +76,11 @@ abstract final class AppGradients {
     stops: [0.0, 1.0],
     colors: [AppColors.white, AppColors.gradientMint],
   );
+ //Profile photo&Info container backgroundcolor
+   static const LinearGradient profileContainer = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: [0.0, 0.5, 1.0],
+    colors: [AppColors.white, AppColors.gradientMint, AppColors.gradientBlue],
+  );
 }
