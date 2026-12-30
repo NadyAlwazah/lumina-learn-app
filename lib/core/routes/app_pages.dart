@@ -1,7 +1,11 @@
 import 'package:get/get.dart';
 import 'package:lumina/core/routes/app_routes.dart';
+import 'package:lumina/view/add_new_card/new_card_binding/new_card_binding.dart';
+import 'package:lumina/view/add_new_card/new_card_view/new_card_view.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_binding/bottom_bar_binding.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_view/bottom_bar_view.dart';
+import 'package:lumina/view/security/security_binding/security_binding.dart';
+import 'package:lumina/view/security/security_view/security_view.dart';
 import 'package:lumina/view/splash/splash_view/splash_view.dart';
 
 class AppPages {
@@ -12,5 +16,19 @@ class AppPages {
       page: () => const BottomBarView(),
       binding: BottomBarBinding(),
     ),
+
+    GetPage(
+  name: AppRoutes.kAddNewCard,
+  page: () => const AddNewCardView(),
+  binding: AddNewCardBinding(),
+),
+
+GetPage(
+  name: AppRoutes.kSecurity,
+  page: () => const SecurityView(),
+  binding: SecurityBinding(),
+),
+
+
   ];
 }
