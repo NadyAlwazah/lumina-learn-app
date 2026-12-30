@@ -10,6 +10,7 @@ class CircleIcon extends StatelessWidget {
   final Color? borderColor;
   final double borderWidth;
   final VoidCallback? onPressed;
+  final Gradient? gradient;
 
   const CircleIcon({
     super.key,
@@ -20,6 +21,7 @@ class CircleIcon extends StatelessWidget {
     this.borderColor,
     this.borderWidth = 1,
     this.onPressed,
+    this.gradient,
   });
 
   @override
@@ -32,7 +34,8 @@ class CircleIcon extends StatelessWidget {
         width: circleSize.r,
         height: circleSize.r,
         decoration: BoxDecoration(
-          color: backgroundColor,
+          color: gradient == null ? backgroundColor : null,
+          gradient: gradient,
           shape: BoxShape.circle,
           border: borderColor != null
               ? Border.all(color: borderColor!, width: borderWidth.r)

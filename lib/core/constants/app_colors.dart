@@ -76,4 +76,11 @@ abstract final class AppGradients {
     stops: [0.0, 1.0],
     colors: [AppColors.white, AppColors.gradientMint],
   );
+
+  static const LinearGradient splashGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: [0.0, 0.6, 1.0],
+    colors: [AppColors.primary, Color(0xFF047857), AppColors.secondary],
+  );
 }

@@ -6,21 +6,21 @@ import 'package:lumina/core/constants/app_constants.dart';
 abstract final class Styles {
   //! Font Sizes
 
-  static double get s10 => 10.sp;
-  static double get s11 => 11.sp;
-  static double get s12 => 12.sp;
-  static double get s13 => 13.sp;
-  static double get s14 => 14.sp;
-  static double get s15 => 15.sp;
-  static double get s16 => 16.sp;
-  static double get s18 => 18.sp;
-  static double get s20 => 20.sp;
-  static double get s24 => 24.sp;
-  static double get s28 => 28.sp;
-  static double get s30 => 30.sp;
-  static double get s32 => 32.sp;
-  static double get s34 => 34.sp;
-  static double get s40 => 40.sp;
+  static double get s10 => 10;
+  static double get s11 => 11;
+  static double get s12 => 12;
+  static double get s13 => 13;
+  static double get s14 => 14;
+  static double get s15 => 15;
+  static double get s16 => 16;
+  static double get s18 => 18;
+  static double get s20 => 20;
+  static double get s24 => 24;
+  static double get s28 => 28;
+  static double get s30 => 30;
+  static double get s32 => 32;
+  static double get s34 => 34;
+  static double get s40 => 40;
 
   //! Playfair - Main Titles
 
@@ -36,7 +36,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.playfair,
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       fontWeight: fontWeight,
       fontStyle: fontStyle,
       color: color,
@@ -60,7 +60,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.playfair,
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -78,8 +78,8 @@ abstract final class Styles {
     double letterSpacing = 0.2,
   }) {
     return TextStyle(
-      fontFamily: AppConstants.playfair,
-      fontSize: fontSize.sp,
+      fontFamily: AppConstants.splineSansMono,
+      fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -98,10 +98,23 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.alata,
-      fontSize: fontSize.sp,
+      fontSize: fontSize,
       fontWeight: FontWeight.w400,
       color: color,
       height: height,
+      letterSpacing: letterSpacing,
+    );
+  }
+
+  static TextStyle textStyleSplineSansMono({
+    double fontSize = 11,
+    Color color = AppColors.white,
+    double letterSpacing = 1,
+  }) {
+    return TextStyle(
+      fontFamily: AppConstants.splineSansMono,
+      fontSize: fontSize,
+      color: color,
       letterSpacing: letterSpacing,
     );
   }
