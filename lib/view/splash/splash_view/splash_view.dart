@@ -35,17 +35,20 @@ class SplashView extends GetView<SplashController> {
                       const SplashBadge(),
                       const Spacer(),
                       const SplashLogo(),
-                      AppGap.h24,
+                      AppGap.h12,
                       Text(
                         AppStrings.appName,
-                        style: Styles.textStylePlayfairNumbers(
-                          fontSize: 33.sp,
-                          color: AppColors.white,
-                          letterSpacing: -0.5,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: Styles.textStylePlayfair(color: AppColors.white)
+                            .copyWith(
+                              fontSize: 34.sp,
+                              fontVariations: const [
+                                FontVariation('wght', 700),
+                                FontVariation('opsz', 34),
+                                FontVariation('wdth', 100),
+                              ],
+                            ),
                       ),
-                      AppGap.h12,
+                      AppGap.h4,
                       Text(
                         AppStrings.splashSubtitle,
                         textAlign: TextAlign.center,
