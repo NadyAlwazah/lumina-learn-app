@@ -7,6 +7,10 @@ abstract class AppRoutes {
   static const kVerifyCode = '/verify_code';
   static const kNewPassword = '/new_password';
   static const kBottomBar = '/bottom_bar';
+
   static const kCourseDetails = '/course_details';
   
+
+  static const kProfile='/profile';
+
 }

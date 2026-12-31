@@ -5,4 +5,13 @@ class AppIcons {
 
   static const menuBookSvg = "${_icons}menu_book.svg";
   static const menuBookOutlineSvg = "${_icons}menu_book_outline.svg";
+  static const person = "${_icons}person.svg";
+  static const paymentOption = "${_icons}paymentOption.svg";
+  static const notification = "${_icons}notification.svg";
+  static const security = "${_icons}security.svg";
+  static const darkMood = "${_icons}darkMood.svg";
+  static const language= "${_icons}language.svg";
+  static const help= "${_icons}help.svg";
+  static const invint= "${_icons}invint.svg";
+  static const terms= "${_icons}terms.svg";
 }
