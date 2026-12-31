@@ -97,7 +97,7 @@ abstract final class Styles {
     double letterSpacing = 0.1,
   }) {
     return TextStyle(
-      fontFamily: AppConstants.alata,
+      fontFamily: AppConstants.splineSansMono,
       fontSize: fontSize.sp,
       fontWeight: FontWeight.w400,
       color: color,

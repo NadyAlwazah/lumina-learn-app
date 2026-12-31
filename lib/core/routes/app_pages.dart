@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 import 'package:lumina/core/routes/app_routes.dart';
+import 'package:lumina/view/auth/password_section/success_acount/accont_ready.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_binding/bottom_bar_binding.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_view/bottom_bar_view.dart';
+import 'package:lumina/view/auth/password_section/forget_password_view/forget_password_screen.dart';
 import 'package:lumina/view/splash/splash_view/splash_view.dart';
 
 class AppPages {
@@ -11,6 +13,14 @@ class AppPages {
       name: AppRoutes.kBottomBar,
       page: () => const BottomBarView(),
       binding: BottomBarBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.kForgotPassword,
+      page: () => ForgotPasswordScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.kAccountReady,
+      page: () => AccontReady(homeRoute: AppRoutes.kBottomBar),
     ),
   ];
 }
