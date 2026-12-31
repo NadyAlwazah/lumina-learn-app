@@ -5,4 +5,5 @@ class AppIcons {
 
   static const menuBookSvg = "${_icons}menu_book.svg";
   static const menuBookOutlineSvg = "${_icons}menu_book_outline.svg";
+  static const searchSvg = "${_icons}search.svg";
 }

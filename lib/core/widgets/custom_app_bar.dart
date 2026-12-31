@@ -59,14 +59,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
 
-      title: Text(
-        title,
-        style:
-            titleStyle ??
-            Styles.textStylePlayfair(
-              fontSize: titleFontSize,
-              color: titleColor ?? Colors.black,
-            ),
+      title: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          title,
+          style:
+              titleStyle ??
+              Styles.textStylePlayfair(
+                fontSize: titleFontSize,
+                color: titleColor ?? Colors.black,
+              ),
+        ),
       ),
 
       actions: actions,
