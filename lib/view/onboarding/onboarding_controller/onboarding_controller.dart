@@ -8,6 +8,7 @@ import 'package:lumina/view/onboarding/onboarding_models/onboarding_model.dart';
 class OnBoardingController extends GetxController {
   final pageController = PageController();
   final currentIndex = 0.obs;
+
   final List<OnBoardingModel> pages = const [
     OnBoardingModel(
       image: AppImages.onlineLearning,
@@ -41,7 +42,7 @@ class OnBoardingController extends GetxController {
     );
   }
 
-  void finish() => Get.offAllNamed(AppRoutes.kBottomBar);
+  void finish() => Get.offAllNamed(AppRoutes.kLetsIn);
 
   @override
   void onClose() {
