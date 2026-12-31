@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:lumina/core/routes/app_routes.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_binding/bottom_bar_binding.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_view/bottom_bar_view.dart';
+import 'package:lumina/view/courses/popular_courses/binding/popular_courses_binding.dart';
+import 'package:lumina/view/courses/popular_courses/popular_courses_view/popular_courses_view.dart';
 import 'package:lumina/view/splash/splash_view/splash_view.dart';
 
 class AppPages {
@@ -11,6 +13,12 @@ class AppPages {
       name: AppRoutes.kBottomBar,
       page: () => const BottomBarView(),
       binding: BottomBarBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.kPopularCourses,
+      page: () => const PopularCoursesView(),
+      binding: PopularCoursesBinding(),
     ),
   ];
 }
