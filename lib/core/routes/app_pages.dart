@@ -7,6 +7,8 @@ import 'package:lumina/view/bottom_bar/bottom_bar_view/bottom_bar_view.dart';
 import 'package:lumina/view/security/security_binding/security_binding.dart';
 import 'package:lumina/view/security/security_view/security_view.dart';
 import 'package:lumina/view/splash/splash_view/splash_view.dart';
+import 'package:lumina/view/transaction/transaction_binding/transactions_binding.dart';
+import 'package:lumina/view/transaction/transaction_view/transaction_view.dart';
 
 class AppPages {
   static final List<GetPage<dynamic>> getPages = [
@@ -29,6 +31,10 @@ GetPage(
   binding: SecurityBinding(),
 ),
 
-
+GetPage(
+  name: AppRoutes.kTransactions,
+  page: () => const TransactionView(),
+  binding: TransactionsBinding(),
+),
   ];
 }

@@ -9,4 +9,6 @@ abstract class AppRoutes {
   static const kBottomBar = '/bottom_bar';
   static const kAddNewCard = '/add_new_card';
   static const String kSecurity = '/security';
+  static const String kTransactions = '/transactions';
+
 }
