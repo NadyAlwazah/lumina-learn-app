@@ -11,7 +11,7 @@ Future<bool> checkInternet() async {
       log("Connected");
       return true;
     }
-
+    
     return false;
   } on SocketException catch (_) {
     log("No Internet");

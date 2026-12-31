@@ -137,4 +137,6 @@ class CourseModel extends Equatable {
     hasCertificate,
     reviews,
   ];
+
+
 }
