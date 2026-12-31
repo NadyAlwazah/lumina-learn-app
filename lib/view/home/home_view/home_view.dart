@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_padding.dart';
-import 'package:lumina/core/routes/app_routes.dart';
 import 'package:lumina/view/home/controller/home_controller.dart';
 import 'package:lumina/view/home/home_view/widgets/categories_section.dart';
 import 'package:lumina/core/widgets/custom_search_bar.dart';
@@ -23,6 +22,7 @@ class HomeView extends GetView<HomeController> {
           slivers: [
             SliverList(
               delegate: SliverChildListDelegate([
+                AppGap.h8,
                 HomeHeader(
                   userName: 'Ronald A. Martin',
                   onNotificationTap: () {},
@@ -64,9 +64,7 @@ class HomeView extends GetView<HomeController> {
 
                     onBookmarkTap: controller.toggleCourseBookmark,
 
-                    onSeeAllTap: () {
-                      Get.toNamed(AppRoutes.kPopularCourses);
-                    },
+                    onSeeAllTap: () {},
                   ),
                 ),
 
@@ -76,9 +74,7 @@ class HomeView extends GetView<HomeController> {
                   () => TopMentorsSection(
                     mentors: controller.topMentors.toList(),
                     onMentorTap: (mentor) {},
-                    onSeeAllTap: () {
-                      Get.toNamed(AppRoutes.kMentors);
-                    },
+                    onSeeAllTap: () {},
                   ),
                 ),
 

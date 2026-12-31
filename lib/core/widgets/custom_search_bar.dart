@@ -42,11 +42,6 @@ class CustomSearchBar extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(left: AppSize.s20),
               child: SvgPicture.asset(AppIcons.searchSvg),
-              // Icon(
-              //   Icons.search,
-              //   size: AppSize.icon24,
-              //   color: AppColors.textPrimary,
-              // ),
             ),
 
           Expanded(

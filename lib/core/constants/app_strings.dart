@@ -25,4 +25,10 @@ class AppStrings {
   static const String found = 'Found';
   static const String resultsFor = 'Results for';
   static const String mostPopular = 'Most Popular';
+
+  /// Mentors
+  static const String mentors = 'Mentors';
+
+  /// All Category
+  static const String allCategory = "All Category";
 }
