@@ -50,23 +50,27 @@ class PopularCoursesSection extends StatelessWidget {
         AppGap.h16,
 
         // Courses
-        SingleChildScrollView(
-          // يرجّع القائمة لأولها لما يتغير الفلتر
-          key: ValueKey(selectedCategory),
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 12.w,
-            children: [
-              for (final course in courses)
-                CourseCard(
-                  course: course,
-                  onTap: () => onCourseTap?.call(course),
-                  onBookmarkTap: () => onBookmarkTap?.call(course),
-                ),
-            ],
+        if (courses.isEmpty)
+          const Center(child: Text(AppStrings.noCoursesYet))
+        else
+          SingleChildScrollView(
+            // بيرجّع القائمة لأولها لما يتغير الفلتر
+            key: ValueKey(selectedCategory),
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12.w,
+              children: [
+                for (final (index, course) in courses.take(5).indexed)
+                  CourseCard(
+                    course: course,
+                    index: index,
+                    onTap: () => onCourseTap?.call(course),
+                    onBookmarkTap: () => onBookmarkTap?.call(course),
+                  ),
+              ],
+            ),
           ),
-        ),
       ],
     );
   }

@@ -20,6 +20,7 @@ class AppStrings {
   static const String std = 'Std';
   static const String separator = '|';
   static const String topMentor = 'Top Mentor';
+  static const String noCoursesYet = 'No courses yet';
 
   /// Popular Courses
   static const String found = 'Found';
