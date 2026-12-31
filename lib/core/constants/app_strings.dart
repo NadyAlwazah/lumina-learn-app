@@ -14,4 +14,21 @@ class AppStrings {
   static const String splashSubtitle =
       'Master design, code, and creative craft\nfrom anywhere.';
   static const String learnFromHome = 'LEARN FROM HOME';
+
+  ///OnBoarding
+  static const String skip = 'Skip';
+  static const String next = 'Next';
+  static const String getStarted = 'Get Started';
+  static const String onlineLearningTitle = 'Online Learning';
+  static const String onlineLearningSubtitle =
+      'We provide live online classes and pre-recorded\n'
+      'lectures taught by industry mentors.';
+  static const String learnAnytimeTitle = 'Learn Anytime';
+  static const String learnAnytimeSubtitle =
+      'Bookmark and save lectures for future study,\n'
+      'offline or on the go.';
+  static const String certificateTitle = 'Get Online Certificate';
+  static const String certificateSubtitle =
+      'Analyse your scores, track your milestones, and\n'
+      'earn verified certificates.';
 }

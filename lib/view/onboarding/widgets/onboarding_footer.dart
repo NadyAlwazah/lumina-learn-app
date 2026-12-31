@@ -5,8 +5,8 @@ import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_padding.dart';
 import 'package:lumina/core/constants/app_size.dart';
+import 'package:lumina/core/constants/app_strings.dart';
 import 'package:lumina/core/widgets/custom_botton/custom_button.dart';
-import 'package:lumina/view/onboarding/on_boarding_constants.dart';
 import 'package:lumina/view/onboarding/onboarding_controller/onboarding_controller.dart';
 
 class OnBoardingFooter extends GetView<OnBoardingController> {
@@ -27,8 +27,8 @@ class OnBoardingFooter extends GetView<OnBoardingController> {
                 heightFactor: 1,
                 child: CustomButton(
                   text: controller.isLastPage
-                      ? OnBoardingConstants.getStarted
-                      : OnBoardingConstants.next,
+                      ? AppStrings.getStarted
+                      : AppStrings.next,
                   onPressed: controller.next,
                   isExpanded: false,
                   padding: EdgeInsets.symmetric(

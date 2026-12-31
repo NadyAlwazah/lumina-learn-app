@@ -9,7 +9,6 @@ import 'package:lumina/core/constants/app_padding.dart';
 import 'package:lumina/core/constants/app_size.dart';
 import 'package:lumina/core/constants/app_strings.dart';
 import 'package:lumina/core/constants/styles.dart';
-import 'package:lumina/view/onboarding/on_boarding_constants.dart';
 import 'package:lumina/view/onboarding/onboarding_controller/onboarding_controller.dart';
 
 class OnBoardingHeader extends GetView<OnBoardingController> {
@@ -83,7 +82,7 @@ class OnBoardingHeader extends GetView<OnBoardingController> {
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
           child: Text(
-            OnBoardingConstants.skip,
+            AppStrings.skip,
             style: Styles.textStyleAlata(
               fontSize: 13,
               color: AppColors.primary,
