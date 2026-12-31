@@ -14,7 +14,7 @@ class CurriculumList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final children = <Widget>[];
-    var lessonNumber = 0; // ترقيم متسلسل عبر كل الأقسام
+    var lessonNumber = 0;
 
     for (var i = 0; i < sections.length; i++) {
       final section = sections[i];

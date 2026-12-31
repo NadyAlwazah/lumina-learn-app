@@ -4,7 +4,7 @@ import 'package:lumina/core/constants/app_colors.dart';
 class CourseHeaderImage extends StatelessWidget {
   const CourseHeaderImage({super.key, required this.image, required this.height});
 
-  /// رابط http أو مسار asset.
+ 
   final String image;
   final double height;
 

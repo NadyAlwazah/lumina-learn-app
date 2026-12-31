@@ -9,8 +9,7 @@ import 'package:lumina/core/widgets/app_segmented_tab_bar/circle_icon_button.dar
 import 'package:lumina/view/courses/course_details/course_section_model.dart';
 
 
-/// شكل كل حالة بمكان واحد. لإضافة حالة جديدة: زيدها على LessonStatus
-/// وضيف case هون، والمترجم بيذكرك إذا نسيت.
+
 class LessonTileStyle {
   const LessonTileStyle({
     required this.background,

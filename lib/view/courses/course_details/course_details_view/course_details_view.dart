@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lumina/core/constants/app_colors.dart';
-import 'package:lumina/core/widgets/app_segmented_tab_bar/circle_icon_button.dart';
 import 'package:get/get.dart';
+import 'package:lumina/core/widgets/app_segmented_tab_bar/circle_icon_button.dart';
 import 'package:lumina/view/courses/course_details/course_details_controller/course_details_controller.dart';
-import 'package:lumina/view/courses/course_details/course_details_view/widgets/course_header_image.dart';
+import 'package:lumina/core/constants/app_padding.dart';
+import 'package:lumina/core/widgets/app_image.dart';
+import 'package:lumina/view/courses/course_details/course_details_view/widgets/about_extras.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/course_info_card.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/enroll_bar.dart';
 
@@ -24,22 +26,45 @@ class CourseDetailsView extends GetView<CourseDetailsController> {
           padding: EdgeInsets.only(bottom: 24.h),
           child: Stack(
             children: [
-              CourseHeaderImage(image: course.imageUrl, height: 240.h),
+              AppImage(course.imageUrl, width: double.infinity, height: 240.h),
               Padding(
-                padding: EdgeInsets.fromLTRB(20.w, 208.h, 20.w, 0),
-                child: CourseInfoCard(course: course),
-              ),
-              Positioned(
-                top: 208.h - 24.r,
-                right: 41.w,
-                child: Container(
-                  padding: EdgeInsets.all(4.r),
-                  decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
-                  child: CircleIconButton(
-                    icon: Icons.play_arrow_rounded,
-                    gradient: AppGradients.buttonGradient,
-                    iconColor: AppColors.white,
-                    onTap: controller.playPreview,
+                padding: EdgeInsets.only(top: 208.h - 24.r),
+                child: Center(
+                  
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 600),
+                    child: Padding(
+                      padding: AppPadding.defaultPaddingScreen,
+                      child: Column(
+                        children: [
+                          Stack(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.only(top: 24.r),
+                                child: CourseInfoCard(course: course),
+                              ),
+                              Positioned(
+                                top: 0,
+                                right: 20.w,
+                                child: Container(
+                                  padding: EdgeInsets.all(4.r),
+                                  decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+                                  child: CircleIconButton(
+                                    icon: Icons.play_arrow_rounded,
+                                    gradient: AppGradients.buttonGradient,
+                                    iconColor: AppColors.white,
+                                    onTap: controller.playPreview,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Obx(() => controller.selectedTab.value == 0
+                              ? const AboutExtras()
+                              : const SizedBox.shrink()),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

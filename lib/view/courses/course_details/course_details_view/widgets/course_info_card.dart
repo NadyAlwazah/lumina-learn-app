@@ -7,13 +7,12 @@ import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_strings.dart';
 import 'package:get/get.dart';
 import 'package:lumina/core/widgets/app_segmented_tab_bar/app_segmented_tab_bar.dart';
-import 'package:lumina/models/course_model.dart';
 import 'package:lumina/view/courses/course_details/course_details_controller/course_details_controller.dart';
+import 'package:lumina/models/course_model.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/category_tag.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/course_stats_row.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/curriculum_list.dart';
-import 'package:lumina/view/courses/course_details/course_details_view/widgets/rating_badge.dart';
-
+import 'package:lumina/core/widgets/rating_badge.dart';
 
 class CourseInfoCard extends GetView<CourseDetailsController> {
   const CourseInfoCard({super.key, required this.course});

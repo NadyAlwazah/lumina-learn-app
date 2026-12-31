@@ -33,5 +33,12 @@ class AppStrings {
   static const String notification = 'Notifications';
   static const String paymentOption = 'Payment Option';
   static const String editeProfile = 'Edit Profile';
+  static const String instructor = 'Instructor';
+static const String whatYouGet = 'What You’ll Get';
+static const String studentReviews = 'Student Reviews';
+static const String seeAll = 'See All';
+static const String allDevices = 'All Devices';
+static const String critiques = 'Critiques';
+static const String certificate = 'Certificate';
 
 }

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_size.dart';
 import 'package:lumina/core/constants/styles.dart';
 import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_strings.dart';
 
-/// السطر الموجود فوق التابات: الدروس، الساعات، السعر.
+
 class CourseStatsRow extends StatelessWidget {
   const CourseStatsRow({
     super.key,
