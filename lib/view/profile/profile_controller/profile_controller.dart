@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lumina/core/services/storage_manager/storage_service.dart';
+import 'package:lumina/core/widgets/app_snackbar.dart';
 
 class ProfileController extends GetxController {
   final StorageService storage = Get.find<StorageService>();
@@ -51,8 +52,8 @@ Future<void> pickImage() async {
   }
 }
 
-  final userName = ''.obs;
-  final userEmail = ''.obs;
+ final userName = 'James S. Hernandez'.obs;
+final userEmail = 'hernandez.redial@gmail.com'.obs;
 
   @override
   void onInit() {
@@ -60,11 +61,28 @@ Future<void> pickImage() async {
     loadUserData();
   }
 
-  void loadUserData() {
-    userName.value = storage.read<String>('user_name') ?? '';
-    userEmail.value = storage.read<String>('user_email') ?? '';
+ void loadUserData() {
+  userName.value =
+      storage.read<String>('user_name') ?? userName.value;
+
+  userEmail.value =
+      storage.read<String>('user_email') ?? userEmail.value;
+
+  final nameParts = userName.value.split(' ');
+
+  if (nameParts.isNotEmpty) {
+    firstNameController.text = nameParts.first;
   }
-  void updateProfile() {
+
+  if (nameParts.length > 1) {
+    lastNameController.text =
+        nameParts.sublist(1).join(' ');
+  }
+
+  emailController.text = userEmail.value;
+}
+
+void updateProfile() {
   if (formKey.currentState!.validate()) {
 
     firstName.value = firstNameController.text.trim();
@@ -74,10 +92,16 @@ Future<void> pickImage() async {
     email.value = emailController.text.trim();
     role.value = roleController.text.trim();
 
-    Get.snackbar(
-      'Success',
-      'Profile updated successfully',
+    // Update the profile header
+    userName.value = '${firstName.value} ${lastName.value}';
+    userEmail.value = email.value;
+ // Return to Profile page
+    Get.back();
+    AppSnackbar.success(
+      message: 'Profile updated successfully',
     );
+
+   
   }
 }
 @override

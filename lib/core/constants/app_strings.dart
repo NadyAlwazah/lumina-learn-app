@@ -19,9 +19,20 @@ class AppStrings {
 
 
   
+
+  // Notification Settings
+  static const String notification = 'Notification';
+  static const String specialOffers = 'Special Offers';
+  static const String sound = 'Sound';
+  static const String vibrate = 'Vibrate';
+  static const String general = 'General Notification';
+  static const String promo = 'Promo & Discount';
+  static const String payment = 'Payment Options';
+  static const String updates = 'App Update';
+  static const String newService = 'New Service Available';
+  static const String newAvailable = 'New Tips Available';
+
   /// Profile
-  static const String userName = 'James S. Hernandez';
-  static const String userEmail = 'hernandez.redial@gmail.com';
   static const String updateDetails = 'Update your personal details';
   static const String english = 'English (US)';
   static const String language = 'Language';
@@ -30,11 +41,10 @@ class AppStrings {
   static const String terms = 'Terms & Conditions';
   static const String darkMood = 'Dark Mode';
   static const String security = 'Security';
-  static const String notification = 'Notifications';
+  static const String notifications = 'Notifications';
   static const String paymentOption = 'Payment Option';
   static const String editeProfile = 'Edit Profile';
 
-  
   /// New Card
   static const String lumina = 'LUMINA PAY';
   static const String holder = 'CARD HOLDER';

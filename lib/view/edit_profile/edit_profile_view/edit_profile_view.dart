@@ -37,7 +37,7 @@ class EditProfileView extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: Padding(
-        padding: AppPadding.defaultPaddingScreen,
+        padding: AppPadding.bottomBarButton,
         child: CustomButton(
           text: 'Update',
           onPressed: controller.updateProfile,
