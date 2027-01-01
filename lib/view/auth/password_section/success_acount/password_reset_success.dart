@@ -62,11 +62,6 @@ class _PasswordResetSuccessViewState extends State<PasswordResetSuccessView>
 
         decoration: const BoxDecoration(
           gradient: AppGradients.darkBackgroundGradient,
-          // gradient: LinearGradient(
-          //   begin: Alignment.centerLeft,
-          //   end: Alignment.centerRight,
-          //   colors: [AppColors.secondary, AppColors.primary],
-          // ),
         ),
 
         child: SafeArea(
