@@ -4,8 +4,6 @@ import 'package:lumina/view/add_new_card/new_card_binding/new_card_binding.dart'
 import 'package:lumina/view/add_new_card/new_card_view/new_card_view.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_binding/bottom_bar_binding.dart';
 import 'package:lumina/view/bottom_bar/bottom_bar_view/bottom_bar_view.dart';
-import 'package:lumina/view/security/security_binding/security_binding.dart';
-import 'package:lumina/view/security/security_view/security_view.dart';
 import 'package:lumina/view/courses/popular_courses/binding/popular_courses_binding.dart';
 import 'package:lumina/view/courses/popular_courses/popular_courses_view/popular_courses_view.dart';
 import 'package:lumina/view/splash/splash_view/splash_view.dart';
@@ -25,11 +23,7 @@ class AppPages {
   binding: AddNewCardBinding(),
 ),
 
-GetPage(
-  name: AppRoutes.kSecurity,
-  page: () => const SecurityView(),
-  binding: SecurityBinding(),
-),
+
 
 GetPage(
       name: AppRoutes.kPopularCourses,
