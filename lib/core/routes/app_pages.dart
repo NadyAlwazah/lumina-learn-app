@@ -16,11 +16,11 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.kForgotPassword,
-      page: () => ForgotPasswordScreen(),
+      page: () => const ForgotPasswordScreen(),
     ),
     GetPage(
       name: AppRoutes.kAccountReady,
-      page: () => AccontReady(homeRoute: AppRoutes.kBottomBar),
+      page: () => const AccontReady(homeRoute: AppRoutes.kBottomBar),
     ),
   ];
 }
