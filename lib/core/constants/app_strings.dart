@@ -31,4 +31,13 @@ class AppStrings {
   static const String certificateSubtitle =
       'Analyse your scores, track your milestones, and\n'
       'earn verified certificates.';
+
+  //LetsIn
+  static const String letsInTitle = "Let's you in";
+  static const String continueWithGoogle = 'Continue with Google';
+  static const String continueWithApple = 'Continue with Apple';
+  static const String or = '( Or )';
+  static const String signInWithAccount = 'Sign In with Your Account';
+  static const String noAccount = "Don't have an Account?";
+  static const String signUp = 'SIGN UP';
 }
