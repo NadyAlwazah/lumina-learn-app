@@ -13,23 +13,24 @@ import 'package:lumina/view/splash/splash_view/splash_view.dart';
 class AppPages {
   static final List<GetPage<dynamic>> getPages = [
     GetPage(name: AppRoutes.kSplash, page: () => const SplashView()),
-    GetPage(name: AppRoutes.kEditeProfile, page: () => const EditProfileView(),
-     binding: ProfileBinding(),),
     GetPage(
       name: AppRoutes.kEditeProfile,
+      page: () => const EditProfileView(),
+      binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.kBottomBar,
       page: () => const BottomBarView(),
       binding: BottomBarBinding(),
     ),
 
- GetPage(
-  name: AppRoutes.kAddNewCard,
-  page: () => const AddNewCardView(),
-  binding: AddNewCardBinding(),
-),
+    GetPage(
+      name: AppRoutes.kAddNewCard,
+      page: () => const AddNewCardView(),
+      binding: AddNewCardBinding(),
+    ),
 
-
-
-GetPage(
+    GetPage(
       name: AppRoutes.kPopularCourses,
       page: () => const PopularCoursesView(),
       binding: PopularCoursesBinding(),

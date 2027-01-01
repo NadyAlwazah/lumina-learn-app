@@ -16,25 +16,35 @@ class EditProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ProfileController controller = Get.find<ProfileController>(); 
+    final ProfileController controller = Get.find<ProfileController>();
     return Scaffold(
-      appBar:CustomAppBar(title:AppStrings.editProfile,titleStyle:Styles.textStylePlayfair(letterSpacing:-0.35),
-      leadingPaddingLeft:AppPadding.defaultPaddingScreen.left,
-      onBackPressed: () {},),
-      body: Padding(padding:AppPadding.defaultPaddingScreen,
-      child: SingleChildScrollView(
-        child:Column(
-          children: [
-        ProfileInfoContainer(controller: controller,isProfile: false,),
-        AppGap.h20,
-         TextFormFieldContainer(),
-        AppGap.h32]),
-        )),
-  bottomNavigationBar:Padding(padding:AppPadding.defaultPaddingScreen,
-  child: CustomButton(text:'Update', onPressed: controller.updateProfile,isExpanded:true,
-  trailing:const Icon(Icons.arrow_forward,color: AppColors.white,),),), 
-  
-  
-   );
+      appBar: CustomAppBar(
+        title: AppStrings.editProfile,
+        titleStyle: Styles.textStylePlayfair(letterSpacing: -0.35),
+        leadingPaddingLeft: AppPadding.defaultPaddingScreen.left,
+      ),
+      body: Padding(
+        padding: AppPadding.defaultPaddingScreen,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ProfileInfoContainer(controller: controller, isProfile: false),
+              AppGap.h20,
+              TextFormFieldContainer(),
+              AppGap.h32,
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: AppPadding.defaultPaddingScreen,
+        child: CustomButton(
+          text: 'Update',
+          onPressed: controller.updateProfile,
+          isExpanded: true,
+          trailing: const Icon(Icons.arrow_forward, color: AppColors.white),
+        ),
+      ),
+    );
   }
 }
