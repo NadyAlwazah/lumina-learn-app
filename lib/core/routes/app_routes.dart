@@ -14,4 +14,5 @@ abstract class AppRoutes {
   static const kPopularCourses = '/popular_courses';
   static const kMentors = '/mentors';
   static const kAllCategory = '/all_category';
+ static const kwallet = '/wallet';
 }
