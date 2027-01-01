@@ -11,6 +11,7 @@ class CircleIcon extends StatelessWidget {
   final double borderWidth;
   final VoidCallback? onPressed;
   final Gradient? gradient;
+
   const CircleIcon({
     super.key,
     required this.child,
