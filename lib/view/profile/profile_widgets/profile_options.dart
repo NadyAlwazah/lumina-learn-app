@@ -26,7 +26,9 @@ class ProfileOptions extends StatelessWidget {
           ProfileList(
             title: AppStrings.editeProfile,
             icon: AppIcons.person,
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(AppRoutes.kEditeProfile);
+            },
           ),
           ProfileList(
             title: AppStrings.paymentOption,

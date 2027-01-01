@@ -7,6 +7,18 @@ class AppStrings {
   static const String inbox = 'Inbox';
   static const String wallet = 'Wallet';
   static const String profile = 'Profile';
+  
+  
+  /// Edit Profile
+  static const String editProfile = 'Edit Profile';
+  static const String fullName = 'Full Name';
+  static const String nickName = 'Nick Name';
+  static const String dateOfBirth = 'Date of Birth';
+  static const String email = 'Email';
+  static const String phoneNum = 'Phone Number';
+
+
+  
 
   // Notification Settings
   static const String notification = 'Notification';
@@ -21,8 +33,6 @@ class AppStrings {
   static const String newAvailable = 'New Tips Available';
 
   /// Profile
-  static const String userName = 'James S. Hernandez';
-  static const String userEmail = 'hernandez.redial@gmail.com';
   static const String updateDetails = 'Update your personal details';
   static const String english = 'English (US)';
   static const String language = 'Language';

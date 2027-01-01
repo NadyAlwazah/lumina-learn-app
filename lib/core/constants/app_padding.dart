@@ -6,6 +6,10 @@ class AppPadding {
 
   static EdgeInsets get defaultPaddingScreen =>
       EdgeInsets.symmetric(horizontal: 20.w);
+  static EdgeInsets get bottomBarButton =>
+      const EdgeInsets.all(20);
+  static EdgeInsets get textFieldIconsPadding =>
+      EdgeInsets.symmetric(horizontal: 12.w);
   static EdgeInsets get photoAvatarPadding=>
   const EdgeInsets.all(2);
   static EdgeInsets get photoContainerPadding=>
