@@ -6,6 +6,8 @@ import 'package:lumina/view/bottom_bar/bottom_bar_binding/bottom_bar_binding.dar
 import 'package:lumina/view/bottom_bar/bottom_bar_view/bottom_bar_view.dart';
 import 'package:lumina/view/security/security_binding/security_binding.dart';
 import 'package:lumina/view/security/security_view/security_view.dart';
+import 'package:lumina/view/courses/popular_courses/binding/popular_courses_binding.dart';
+import 'package:lumina/view/courses/popular_courses/popular_courses_view/popular_courses_view.dart';
 import 'package:lumina/view/splash/splash_view/splash_view.dart';
 
 class AppPages {
@@ -17,7 +19,7 @@ class AppPages {
       binding: BottomBarBinding(),
     ),
 
-    GetPage(
+ GetPage(
   name: AppRoutes.kAddNewCard,
   page: () => const AddNewCardView(),
   binding: AddNewCardBinding(),
@@ -29,6 +31,10 @@ GetPage(
   binding: SecurityBinding(),
 ),
 
-
+GetPage(
+      name: AppRoutes.kPopularCourses,
+      page: () => const PopularCoursesView(),
+      binding: PopularCoursesBinding(),
+    ),
   ];
 }

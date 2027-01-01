@@ -8,4 +8,5 @@ class AppIcons {
   static const folderAddNewCardSvg = "${_icons}folder_add_new_card.svg";
    static const arrowIconSvg = "${_icons}arrow_icon.svg";
    static const arrowForwardSvg = "${_icons}arrowForwardSvg.svg";
+  static const searchSvg = "${_icons}search.svg";
 }
