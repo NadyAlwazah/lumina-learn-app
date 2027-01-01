@@ -7,6 +7,17 @@ class AppStrings {
   static const String inbox = 'Inbox';
   static const String wallet = 'Wallet';
   static const String profile = 'Profile';
+  
+  /// New Card
+  static const String lumina = 'LUMINA PAY';
+  static const String holder = 'CARD HOLDER';
+  static const String thru = 'VALID THRU';
+  static const String rememberMe = 'Remember Me';
+  static const String biometric = 'Biometric ID';
+  static const String faceId = 'Face ID';
+  static const String googleAuth = 'Google Authenticator';
+  static const String changePin = 'Change PIN';
+  static const String changePassWord = 'Change Password';
 
   /// Home
   static const String hi = "Hi,";
