@@ -78,6 +78,20 @@ abstract final class AppGradients {
     stops: [0.0, 1.0],
     colors: [AppColors.white, AppColors.gradientMint],
   );
+
+  
+  // tag Gradient
+  static const LinearGradient tagGradient = LinearGradient(
+  colors: [AppColors.gradientMint, AppColors.gradientBlue],
+);
+  // card Gradient
+ static const LinearGradient cardGradient = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  stops: [0.0, 0.6, 1.0],
+  colors: [AppColors.white, AppColors.white, AppColors.gradientBlue],
+);
+
   
  //Profile photo&Info container backgroundcolor
    static const LinearGradient profileContainer = LinearGradient(
