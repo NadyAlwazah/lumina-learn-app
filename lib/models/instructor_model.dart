@@ -6,6 +6,8 @@ class InstructorModel extends Equatable {
   final String jobTitle;
   final String avatarUrl;
   final int coursesCount;
+  final double rating;
+  final String tag;
 
   const InstructorModel({
     required this.id,
@@ -13,6 +15,8 @@ class InstructorModel extends Equatable {
     required this.jobTitle,
     required this.avatarUrl,
     this.coursesCount = 0,
+    this.rating = 0,
+    this.tag = '',
   });
 
   factory InstructorModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +26,8 @@ class InstructorModel extends Equatable {
       jobTitle: json['job_title'] as String? ?? '',
       avatarUrl: json['avatar_url'] as String? ?? '',
       coursesCount: json['courses_count'] as int? ?? 0,
+      rating: (json['rating'] as num?)?.toDouble() ?? 0,
+      tag: json['tag'] as String? ?? '',
     );
   }
 
@@ -31,8 +37,18 @@ class InstructorModel extends Equatable {
     'job_title': jobTitle,
     'avatar_url': avatarUrl,
     'courses_count': coursesCount,
+    'rating': rating,
+    'tag': tag,
   };
 
   @override
-  List<Object?> get props => [id, name, jobTitle, avatarUrl, coursesCount];
+  List<Object?> get props => [
+    id,
+    name,
+    jobTitle,
+    avatarUrl,
+    coursesCount,
+    rating,
+    tag,
+  ];
 }
