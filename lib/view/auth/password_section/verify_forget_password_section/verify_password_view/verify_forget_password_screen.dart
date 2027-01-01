@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,149 +5,30 @@ import 'package:get/get.dart';
 
 import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_gap.dart';
+import 'package:lumina/core/constants/app_strings.dart';
 import 'package:lumina/core/constants/styles.dart';
 import 'package:lumina/core/widgets/custom_app_bar.dart';
 import 'package:lumina/core/widgets/custom_botton/custom_button.dart';
-import 'package:lumina/view/auth/password_section/creat_password_section/creat_password_view/creat_password_screen.dart';
+import 'package:lumina/view/auth/password_section/verify_forget_password_section/verify_forget_password_controller/verify_forgot_password_controller.dart';
 
-class VerifyForgotPasswordScreen extends StatefulWidget {
+class VerifyForgotPasswordScreen
+    extends GetView<VerifyForgotPasswordController> {
   final String contact;
 
   const VerifyForgotPasswordScreen({super.key, required this.contact});
-
-  @override
-  State<VerifyForgotPasswordScreen> createState() =>
-      _VerifyForgotPasswordScreenState();
-}
-
-class _VerifyForgotPasswordScreenState
-    extends State<VerifyForgotPasswordScreen> {
-  static const int _otpLength = 4;
-  static const int _initialSeconds = 59;
-
-  late final List<TextEditingController> _controllers;
-  late final List<FocusNode> _focusNodes;
-
-  Timer? _timer;
-  int _remainingSeconds = _initialSeconds;
-
-  bool get _isOtpComplete =>
-      _controllers.every((controller) => controller.text.isNotEmpty);
-
-  String get _otpCode =>
-      _controllers.map((controller) => controller.text).join();
-
-  @override
-  void initState() {
-    super.initState();
-
-    _controllers = List.generate(_otpLength, (_) => TextEditingController());
-
-    _focusNodes = List.generate(_otpLength, (_) => FocusNode());
-
-    for (final focusNode in _focusNodes) {
-      focusNode.addListener(_onFocusChanged);
-    }
-
-    _startTimer();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        _focusNodes.first.requestFocus();
-      }
-    });
-  }
-
-  void _onFocusChanged() {
-    if (mounted) {
-      setState(() {});
-    }
-  }
-
-  void _onCodeChanged(String value, int index) {
-    setState(() {});
-
-    // Move automatically to the next field.
-    if (value.isNotEmpty && index < _otpLength - 1) {
-      _focusNodes[index + 1].requestFocus();
-    }
-  }
-
-  void _startTimer() {
-    _timer?.cancel();
-
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) {
-        timer.cancel();
-        return;
-      }
-
-      if (_remainingSeconds > 0) {
-        setState(() {
-          _remainingSeconds--;
-        });
-      } else {
-        timer.cancel();
-      }
-    });
-  }
-
-  void _resendCode() {
-    if (_remainingSeconds > 0) return;
-
-    // TODO: Call resend OTP API.
-
-    setState(() {
-      _remainingSeconds = _initialSeconds;
-
-      for (final controller in _controllers) {
-        controller.clear();
-      }
-    });
-
-    _focusNodes.first.requestFocus();
-    _startTimer();
-  }
-
-  void _verifyCode() {
-    if (!_isOtpComplete) return;
-
-    final code = _otpCode;
-
-    debugPrint('Entered OTP: $code');
-    Get.off(() => const CreateNewPasswordPage());
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-
-    for (final controller in _controllers) {
-      controller.dispose();
-    }
-
-    for (final focusNode in _focusNodes) {
-      focusNode.removeListener(_onFocusChanged);
-      focusNode.dispose();
-    }
-
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
       backgroundColor: AppColors.white,
-
       appBar: CustomAppBar(
         leadingPaddingLeft: 20.w,
-        title: 'Forgot Password',
+        title: AppStrings.forgotPassword,
         backgroundColor: Colors.transparent,
         titleFontSize: 24,
         toolbarHeight: 65,
       ),
-
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -163,11 +42,9 @@ class _VerifyForgotPasswordScreenState
             stops: [0.0, 0.48, 1.0],
           ),
         ),
-
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-
             child: Column(
               children: [
                 const Spacer(flex: 4),
@@ -195,6 +72,7 @@ class _VerifyForgotPasswordScreenState
     );
   }
 
+  // Display the contact receiving the OTP.
   Widget _buildInstruction() {
     return Text.rich(
       TextSpan(
@@ -203,9 +81,9 @@ class _VerifyForgotPasswordScreenState
           color: AppColors.textPrimary,
         ),
         children: [
-          const TextSpan(text: 'Code has been Sent to '),
+          const TextSpan(text: AppStrings.codeSentTo),
           TextSpan(
-            text: widget.contact,
+            text: contact,
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
         ],
@@ -214,76 +92,79 @@ class _VerifyForgotPasswordScreenState
     );
   }
 
+  // Build OTP input fields.
   Widget _buildOtpFields() {
-    return Row(
-      children: List.generate(_otpLength, (index) {
-        return Expanded(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 5.w),
-            child: _buildOtpField(index),
-          ),
+    return GetBuilder<VerifyForgotPasswordController>(
+      id: 'otp',
+      builder: (controller) {
+        return Row(
+          children: List.generate(VerifyForgotPasswordController.otpLength, (
+            index,
+          ) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 5.w),
+                child: _buildOtpField(index, controller),
+              ),
+            );
+          }),
         );
-      }),
+      },
     );
   }
 
-  Widget _buildOtpField(int index) {
-    final isFocused = _focusNodes[index].hasFocus;
+  // Build a single OTP field.
+  Widget _buildOtpField(int index, VerifyForgotPasswordController controller) {
+    final isFocused = controller.focusNodes[index].hasFocus;
 
-    final hasValue = _controllers[index].text.isNotEmpty;
+    final hasValue = controller.otpControllers[index].text.isNotEmpty;
 
-    final isSelected = isFocused;
+    final isLastField = index == VerifyForgotPasswordController.otpLength - 1;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       height: 64.h,
-
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
-          color: isSelected ? AppColors.primary : AppColors.border,
-          width: isSelected ? 2 : 1,
+          color: isFocused ? AppColors.primary : AppColors.border,
+          width: isFocused ? 2 : 1,
         ),
       ),
-
       child: Center(
         child: TextField(
-          controller: _controllers[index],
-          focusNode: _focusNodes[index],
-
+          controller: controller.otpControllers[index],
+          focusNode: controller.focusNodes[index],
           keyboardType: TextInputType.number,
-          textInputAction: index == _otpLength - 1
+          textInputAction: isLastField
               ? TextInputAction.done
               : TextInputAction.next,
-
           textAlign: TextAlign.center,
           maxLength: 1,
-          obscureText: hasValue && !isFocused,
+
+          // Hide the entered digit in the last field,
+          // even when it is currently focused.
+          obscureText: hasValue && (!isFocused || isLastField),
           obscuringCharacter: '*',
 
           cursorColor: AppColors.primary,
-
           style: Styles.textStyleAlata(
             fontSize: 22,
             color: isFocused ? AppColors.primary : AppColors.textPrimary,
           ).copyWith(fontWeight: FontWeight.w600),
-
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-
           decoration: const InputDecoration(
             counterText: '',
             border: InputBorder.none,
             contentPadding: EdgeInsets.zero,
           ),
-
           onChanged: (value) {
-            _onCodeChanged(value, index);
+            controller.onCodeChanged(value, index);
           },
-
           onSubmitted: (_) {
-            if (_isOtpComplete) {
-              _verifyCode();
+            if (controller.isOtpComplete) {
+              controller.verifyCode();
             }
           },
         ),
@@ -291,42 +172,55 @@ class _VerifyForgotPasswordScreenState
     );
   }
 
+  // Display resend countdown.
   Widget _buildResendCode() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text('Resend Code in ', style: Styles.textStyleAlata(fontSize: 14)),
+    return Obx(() {
+      final seconds = controller.remainingSeconds.value;
 
-        if (_remainingSeconds > 0)
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
           Text(
-            '${_remainingSeconds}s',
-            style: Styles.textStyleAlata(
-              fontSize: 14,
-              color: AppColors.primary,
-            ).copyWith(fontWeight: FontWeight.w600),
-          )
-        else
-          TextButton(
-            onPressed: _resendCode,
-            child: Text(
-              'Resend Code',
+            AppStrings.resendCodeIn,
+            style: Styles.textStyleAlata(fontSize: 14),
+          ),
+          if (seconds > 0)
+            Text(
+              '${seconds}s',
               style: Styles.textStyleAlata(
                 fontSize: 14,
                 color: AppColors.primary,
+              ).copyWith(fontWeight: FontWeight.w600),
+            )
+          else
+            TextButton(
+              onPressed: controller.resendCode,
+              child: Text(
+                AppStrings.resendCode,
+                style: Styles.textStyleAlata(
+                  fontSize: 14,
+                  color: AppColors.primary,
+                ),
               ),
             ),
-          ),
-      ],
-    );
+        ],
+      );
+    });
   }
 
+  // Build verify button.
   Widget _buildVerifyButton() {
-    return CustomButton(
-      text: 'Verify',
-      onPressed: _isOtpComplete ? _verifyCode : null,
-      minHeight: 42,
-      trailing: const Icon(Icons.arrow_forward, size: 18),
-      trailingSpacing: 8,
+    return GetBuilder<VerifyForgotPasswordController>(
+      id: 'otp',
+      builder: (controller) {
+        return CustomButton(
+          text: AppStrings.verify,
+          onPressed: controller.verifyCode,
+          minHeight: 42,
+          trailing: const Icon(Icons.arrow_forward, size: 18),
+          trailingSpacing: 8,
+        );
+      },
     );
   }
 }

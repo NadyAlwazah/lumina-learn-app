@@ -8,4 +8,5 @@ abstract class AppRoutes {
   static const kNewPassword = '/new_password';
   static const kBottomBar = '/bottom_bar';
   static const kAccountReady = '/account_ready';
+  static const String verifyForgotPassword = '/verifyForgotPassword';
 }

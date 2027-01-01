@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lumina/core/constants/app_colors.dart';
+import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_size.dart';
+import 'package:lumina/core/constants/app_strings.dart';
 import 'package:lumina/core/constants/styles.dart';
 
 class PasswordResetSuccessView extends StatefulWidget {
@@ -98,19 +100,19 @@ class _PasswordResetSuccessViewState extends State<PasswordResetSuccessView>
         children: [
           _buildSuccessIcon(),
 
-          SizedBox(height: 22.h),
+          AppGap.h(22),
 
           _buildTitle(),
 
-          SizedBox(height: 12.h),
+          AppGap.h12,
 
           _buildDescription(),
 
-          SizedBox(height: 26.h),
+          AppGap.h(26),
 
           _buildProgressBar(),
 
-          SizedBox(height: 10.h),
+          AppGap.h(10),
 
           _buildRedirectingText(),
         ],
@@ -151,7 +153,7 @@ class _PasswordResetSuccessViewState extends State<PasswordResetSuccessView>
 
   Widget _buildTitle() {
     return Text(
-      'Congratulations!',
+      AppStrings.congratulations,
       textAlign: TextAlign.center,
       style: Styles.textStylePlayfair(
         fontSize: 22,
@@ -162,7 +164,7 @@ class _PasswordResetSuccessViewState extends State<PasswordResetSuccessView>
 
   Widget _buildDescription() {
     return Text(
-      'Your Account is Ready to Use. You will be redirected to the Home Page in a Few Seconds.',
+      AppStrings.accountReadyDescription,
       textAlign: TextAlign.center,
 
       style: Styles.textStyleAlata(
@@ -210,7 +212,7 @@ class _PasswordResetSuccessViewState extends State<PasswordResetSuccessView>
 
   Widget _buildRedirectingText() {
     return Text(
-      'Redirecting...',
+      AppStrings.redirecting,
       style: Styles.textStyleAlata(
         fontSize: 12,
         color: AppColors.primary,

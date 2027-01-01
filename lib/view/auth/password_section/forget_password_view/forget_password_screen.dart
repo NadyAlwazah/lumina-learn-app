@@ -4,7 +4,9 @@ import 'package:get/get.dart';
 
 import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_gap.dart';
+import 'package:lumina/core/constants/app_strings.dart';
 import 'package:lumina/core/constants/styles.dart';
+import 'package:lumina/core/routes/app_routes.dart';
 import 'package:lumina/core/widgets/custom_app_bar.dart';
 import 'package:lumina/core/widgets/custom_botton/custom_button.dart';
 import 'package:lumina/view/auth/password_section/forget_password_view/widget/recovery_method_card.dart';
@@ -27,10 +29,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   void continueToNextStep() {
-    // TODO: Navigate to OTP screen
-    Get.to(
-      () => const VerifyForgotPasswordScreen(contact: '( +1 ) ***-***-*529'),
-    );
+    final contact = selectedMethod == RecoveryMethod.email
+        ? 'priscilla.frank26@gmail.com'
+        : '( +1 ) ***-***-*529';
+
+    Get.toNamed(AppRoutes.verifyForgotPassword, arguments: contact);
   }
 
   @override
@@ -41,7 +44,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
       appBar: CustomAppBar(
         leadingPaddingLeft: 20.w,
-        title: 'Forgot Password',
+        title: AppStrings.forgotPassword,
         backgroundColor: Colors.transparent,
         titleFontSize: 24,
         toolbarHeight: 65,
@@ -88,7 +91,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   Widget _buildInstruction() {
     return Text(
-      'Select which contact details should we use to Reset Your Password',
+      AppStrings.selectRecoveryContact,
       textAlign: TextAlign.center,
       style: Styles.textStyleAlata(
         fontSize: 14,
@@ -101,7 +104,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return Column(
       children: [
         RecoveryMethodCard(
-          title: 'Via Email',
+          title: AppStrings.viaEmail,
           value: 'priscilla.frank26@gmail.com',
           icon: Icons.mail_outline,
           isEmail: true,
@@ -112,7 +115,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         AppGap.h12,
 
         RecoveryMethodCard(
-          title: 'Via SMS',
+          title: AppStrings.viaSms,
           value: '( +1 ) 480-894-5529',
           icon: Icons.sms_outlined,
           isEmail: false,
@@ -125,7 +128,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   Widget _buildContinueButton() {
     return CustomButton(
-      text: 'Continue',
+      text: AppStrings.continueText,
       onPressed: continueToNextStep,
       minHeight: 56,
       trailingAtEnd: true,

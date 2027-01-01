@@ -6,6 +6,7 @@ import 'package:lumina/core/classes/validators.dart';
 import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_size.dart';
+import 'package:lumina/core/constants/app_strings.dart';
 import 'package:lumina/core/constants/styles.dart';
 import 'package:lumina/core/routes/app_routes.dart';
 import 'package:lumina/core/widgets/custom_app_bar.dart';
@@ -53,7 +54,7 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
           child: Column(
             children: [
               CustomAppBar(
-                title: 'Create New Password',
+                title: AppStrings.createNewPassword,
                 backgroundColor: Colors.transparent,
                 titleFontSize: 22,
                 leadingPaddingLeft: 20.w,
@@ -128,7 +129,7 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Create Your New Password',
+              AppStrings.createYourNewPassword,
               style: Styles.textStylePlayfair(
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
@@ -138,7 +139,7 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
             AppGap.h12,
 
             CustomTextFormField(
-              hintText: 'Password',
+              hintText: AppStrings.password,
               textInputType: TextInputType.visiblePassword,
               controller: _passwordController,
               obscureText: true,
@@ -153,7 +154,7 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
             AppGap.h12,
 
             CustomTextFormField(
-              hintText: 'Confirm Password',
+              hintText: AppStrings.confirmPassword,
               textInputType: TextInputType.visiblePassword,
               controller: _confirmPasswordController,
               obscureText: true,
@@ -164,11 +165,11 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please confirm your password';
+                  return AppStrings.pleaseConfirmPassword;
                 }
 
                 if (value != _passwordController.text) {
-                  return 'Passwords do not match';
+                  return AppStrings.passwordsDoNotMatch;
                 }
 
                 return null;
@@ -182,7 +183,7 @@ class _CreateNewPasswordPageState extends State<CreateNewPasswordPage> {
 
   Widget _buildContinueButton() {
     return CustomButton(
-      text: 'Continue',
+      text: AppStrings.continueText,
       onPressed: _onContinue,
       minHeight: 44,
       trailing: const Icon(Icons.arrow_forward),
