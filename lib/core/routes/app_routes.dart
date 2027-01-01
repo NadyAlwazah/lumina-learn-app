@@ -8,4 +8,9 @@ abstract class AppRoutes {
   static const kNewPassword = '/new_password';
   static const kBottomBar = '/bottom_bar';
   static const kEditeProfile = '/edite_profile';
+  static const kAddNewCard = '/add_new_card';
+  static const String kSecurity = '/security';
+  static const kPopularCourses = '/popular_courses';
+  static const kMentors = '/mentors';
+  static const kAllCategory = '/all_category';
 }
