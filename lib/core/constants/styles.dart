@@ -36,7 +36,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.playfair,
-      fontSize: fontSize,
+      fontSize: fontSize.sp,
       fontWeight: fontWeight,
       fontStyle: fontStyle,
       color: color,
@@ -60,7 +60,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.playfair,
-      fontSize: fontSize,
+      fontSize: fontSize.sp,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -79,7 +79,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.splineSansMono,
-      fontSize: fontSize,
+      fontSize: fontSize.sp,
       fontWeight: fontWeight,
       color: color,
       height: height,
@@ -98,7 +98,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.alata,
-      fontSize: fontSize,
+      fontSize: fontSize.sp,
       fontWeight: FontWeight.w400,
       color: color,
       height: height,
@@ -113,7 +113,7 @@ abstract final class Styles {
   }) {
     return TextStyle(
       fontFamily: AppConstants.splineSansMono,
-      fontSize: fontSize,
+      fontSize: fontSize.sp,
       color: color,
       letterSpacing: letterSpacing,
     );
