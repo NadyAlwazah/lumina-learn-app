@@ -78,7 +78,7 @@ abstract final class Styles {
     double letterSpacing = 0.2,
   }) {
     return TextStyle(
-      fontFamily: AppConstants.playfair,
+      fontFamily: AppConstants.splineSansMono,
       fontSize: fontSize.sp,
       fontWeight: fontWeight,
       color: color,

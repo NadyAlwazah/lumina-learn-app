@@ -1,7 +1,7 @@
 class AppStrings {
   AppStrings._();
 
-  ///BottomBar
+  /// BottomBar
   static const String home = 'Home';
   static const String courses = 'Courses';
   static const String inbox = 'Inbox';
@@ -35,4 +35,77 @@ class AppStrings {
   static const String confirmPassword = 'Confirm Password';
   static const String pleaseConfirmPassword = 'Please confirm your password';
   static const String passwordsDoNotMatch = 'Passwords do not match';
+  
+  
+  /// Edit Profile
+  static const String editProfile = 'Edit Profile';
+  static const String fullName = 'Full Name';
+  static const String nickName = 'Nick Name';
+  static const String dateOfBirth = 'Date of Birth';
+  static const String email = 'Email';
+  static const String phoneNum = 'Phone Number';
+
+
+  
+
+  // Notification Settings
+  static const String notification = 'Notification';
+  static const String specialOffers = 'Special Offers';
+  static const String sound = 'Sound';
+  static const String vibrate = 'Vibrate';
+  static const String general = 'General Notification';
+  static const String promo = 'Promo & Discount';
+  static const String payment = 'Payment Options';
+  static const String updates = 'App Update';
+  static const String newService = 'New Service Available';
+  static const String newAvailable = 'New Tips Available';
+
+  /// Profile
+  static const String updateDetails = 'Update your personal details';
+  static const String english = 'English (US)';
+  static const String language = 'Language';
+  static const String invint = 'Invite Friends';
+  static const String help = 'Help Center';
+  static const String terms = 'Terms & Conditions';
+  static const String darkMood = 'Dark Mode';
+  static const String security = 'Security';
+  static const String notifications = 'Notifications';
+  static const String paymentOption = 'Payment Option';
+  static const String editeProfile = 'Edit Profile';
+
+  /// New Card
+  static const String lumina = 'LUMINA PAY';
+  static const String holder = 'CARD HOLDER';
+  static const String thru = 'VALID THRU';
+  static const String rememberMe = 'Remember Me';
+  static const String biometric = 'Biometric ID';
+  static const String faceId = 'Face ID';
+  static const String googleAuth = 'Google Authenticator';
+  static const String changePin = 'Change PIN';
+  static const String changePassWord = 'Change Password';
+
+  /// Home
+  static const String hi = "Hi,";
+  static const String homeSubtitle =
+      'What Would you like to learn Today?\nSearch Below.';
+
+  static const String searchFor = 'Search for...';
+  static const String categories = 'Categories';
+  static const String seeAll = 'SEE ALL';
+  static const String popularCourses = 'Popular Courses';
+  static const String std = 'Std';
+  static const String separator = '|';
+  static const String topMentor = 'Top Mentor';
+  static const String noCoursesYet = 'No courses yet';
+
+  /// Popular Courses
+  static const String found = 'Found';
+  static const String resultsFor = 'Results for';
+  static const String mostPopular = 'Most Popular';
+
+  /// Mentors
+  static const String mentors = 'Mentors';
+
+  /// All Category
+  static const String allCategory = "All Category";
 }
