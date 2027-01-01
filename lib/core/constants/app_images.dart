@@ -16,4 +16,5 @@ class AppImages {
   static const String completeUiDesigner = '${_images}Complete_ui_designer.png';
 
   static const String sharingWork = '${_images}Sharing_work_with_team.png';
+  static const String mentor = '${_images}mentor.png';
 }
