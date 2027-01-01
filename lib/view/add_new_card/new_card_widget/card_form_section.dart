@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,7 +35,9 @@ class CardFormSection extends GetView<AddNewCardController> {
             onChanged: controller.updateCardName,
             validator: controller.validateName,
             inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z ]')),
+              FilteringTextInputFormatter.allow(
+                RegExp(r'[a-zA-Z ]'),
+              ),
             ],
             fillColor: AppColors.textFieldColor,
           ),
@@ -57,13 +60,13 @@ class CardFormSection extends GetView<AddNewCardController> {
             onChanged: controller.updateCardNumber,
             validator: controller.validateCardNumber,
             inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(16),
+              CardNumberFormatter(),
             ],
             fillColor: AppColors.textFieldColor,
           ),
 
           SizedBox(height: 12.h),
+
           Row(
             children: [
               Expanded(
@@ -75,11 +78,9 @@ class CardFormSection extends GetView<AddNewCardController> {
                       style: Styles.textStyleAlata(
                         fontSize: 12,
                         color: AppColors.textSecondary,
-                        letterSpacing: 0.25,
                       ),
                     ),
                     SizedBox(height: 4.h),
-
                     CustomTextFormField(
                       hintText: 'MM/YY',
                       textInputType: TextInputType.number,
@@ -96,12 +97,17 @@ class CardFormSection extends GetView<AddNewCardController> {
                   ],
                 ),
               ),
+
               AppGap.w12,
+
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('CVV', style: TextStyle(fontSize: 14.sp)),
+                    Text(
+                      'CVV',
+                      style: TextStyle(fontSize: 14.sp),
+                    ),
                     SizedBox(height: 4.h),
                     CustomTextFormField(
                       hintText: 'Enter CVV',
