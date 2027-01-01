@@ -35,17 +35,22 @@ class ProfileInfoContainer extends StatelessWidget {
     AppGap.h8,
     Obx(() => Column(
       children: [
-          Text(controller.userName.value.isEmpty
-          ? AppStrings.userName
-          : controller.userName.value,
-          style:Styles.textStylePlayfairNumbers(color:AppColors.textPrimary),), 
+     Text(
+      controller.userName.value,
+      style: Styles.textStylePlayfairNumbers(
+        color: AppColors.textPrimary,
+      ),
+    ),
           AppGap.h8, 
           isProfile? 
-           Text(controller.userEmail.value.isEmpty
-           ?AppStrings.userEmail
-           :controller.userEmail.value,
-           style:Styles.textStyleAlata(fontSize: 12) ,):
-           Text(AppStrings.updateDetails,style:Styles.textStyleAlata(fontSize: 12),)
+          Text(
+            controller.userEmail.value,
+            style: Styles.textStyleAlata(fontSize: 12),
+          )
+        : Text(
+            AppStrings.updateDetails,
+            style: Styles.textStyleAlata(fontSize: 12),
+          ),
       ],
     
     )

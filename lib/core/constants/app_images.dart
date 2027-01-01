@@ -7,4 +7,17 @@ class AppImages {
       '${_images}graphic_design_advanced.png';
   static const String instructorAvatar = '${_images}instructor_avatar.png';
 static const String reviewerAvatar = '${_images}reviewer_avatar.png';
+
+  // static const String mentor = '${_images}mentor.png';
+
+  static const String personalBranding =
+      '${_images}Build_personal_branding.png';
+
+  static const String masteringBlender = '${_images}Mastering_blender.png';
+
+  static const String fullStackWeb = '${_images}Full_stack_web_development.png';
+
+  static const String completeUiDesigner = '${_images}Complete_ui_designer.png';
+
+  static const String sharingWork = '${_images}Sharing_work_with_team.png';
 }
