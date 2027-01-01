@@ -38,7 +38,9 @@ class ProfileOptions extends StatelessWidget {
           ProfileList(
             title: AppStrings.notification,
             icon: AppIcons.notification,
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(AppRoutes.kNotificationSettings);
+            },
           ),
           ProfileList(
             title: AppStrings.security,
