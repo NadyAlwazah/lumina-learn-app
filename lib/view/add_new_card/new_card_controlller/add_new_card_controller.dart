@@ -6,12 +6,11 @@ import 'package:get/get.dart';
 class AddNewCardController extends GetxController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  // Text Controllers
   final TextEditingController cardNameController =
       TextEditingController();
 
-  final TextEditingController cardNumberController =
-      TextEditingController();
+  final CardNumberTextController cardNumberController =
+      CardNumberTextController();
 
   final TextEditingController expiryDateController =
       TextEditingController();
@@ -19,12 +18,10 @@ class AddNewCardController extends GetxController {
   final TextEditingController cvvController =
       TextEditingController();
 
-  // Reactive Preview Data
   final RxString cardName = ''.obs;
   final RxString cardNumber = ''.obs;
   final RxString expiryDate = ''.obs;
 
-  // Update Card Preview
   void updateCardName(String value) {
     cardName.value = value;
   }
@@ -37,13 +34,32 @@ class AddNewCardController extends GetxController {
     expiryDate.value = value;
   }
 
-  // Validation: Card Name
+  String get maskedCardNumber {
+    final digits =
+        cardNumberController.text.replaceAll(RegExp(r'\D'), '');
+
+    final masked = digits.length <= 6
+        ? '•' * digits.length
+        : '${'•' * 6}${digits.substring(6)}';
+
+    final groups = <String>[];
+
+    for (int i = 0; i < masked.length; i += 4) {
+      final end =
+          (i + 4 < masked.length) ? i + 4 : masked.length;
+
+      groups.add(masked.substring(i, end));
+    }
+
+    return groups.join(' ');
+  }
+
   String? validateName(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Name is required';
     }
 
-    if (!RegExp(r"^[a-zA-Z]+(?: [a-zA-Z]+)*$")
+    if (!RegExp(r'^[a-zA-Z]+(?: [a-zA-Z]+)*$')
         .hasMatch(value.trim())) {
       return 'Only English letters are allowed';
     }
@@ -51,9 +67,8 @@ class AddNewCardController extends GetxController {
     return null;
   }
 
-  // Validation: Card Number
   String? validateCardNumber(String? value) {
-    final number = (value ?? '').replaceAll(' ', '');
+    final number = (value ?? '').replaceAll(RegExp(r'\D'), '');
 
     if (number.isEmpty) {
       return 'Card number is required';
@@ -66,11 +81,9 @@ class AddNewCardController extends GetxController {
     return null;
   }
 
-  // Validation: Expiry Date
   String? validateExpiry(String? value) {
     if (value == null ||
-        !RegExp(r'^(0[1-9]|1[0-2])/\d{2}$')
-            .hasMatch(value)) {
+        !RegExp(r'^(0[1-9]|1[0-2])/\d{2}$').hasMatch(value)) {
       return 'Enter a valid date (MM/YY)';
     }
 
@@ -90,7 +103,6 @@ class AddNewCardController extends GetxController {
     return null;
   }
 
-  // Validation: CVV
   String? validateCvv(String? value) {
     if (value == null ||
         !RegExp(r'^\d{3,4}$').hasMatch(value)) {
@@ -100,7 +112,6 @@ class AddNewCardController extends GetxController {
     return null;
   }
 
-  // Check All Card Data
   bool get isCardValid {
     return validateName(cardNameController.text) == null &&
         validateCardNumber(cardNumberController.text) == null &&
@@ -108,9 +119,8 @@ class AddNewCardController extends GetxController {
         validateCvv(cvvController.text) == null;
   }
 
-  // Add New Card
   void addNewCard() {
-    if (!formKey.currentState!.validate()) {
+    if (!(formKey.currentState?.validate() ?? false)) {
       return;
     }
 
@@ -128,13 +138,76 @@ class AddNewCardController extends GetxController {
   }
 }
 
+/// Displays the first six digits as bullets in the input field.
+/// The actual text remains unchanged in the controller.
+class CardNumberTextController extends TextEditingController {
+  @override
+  TextSpan buildTextSpan({
+    required BuildContext context,
+    TextStyle? style,
+    required bool withComposing,
+  }) {
+    final digits = text.replaceAll(RegExp(r'\D'), '');
+    final buffer = StringBuffer();
+
+    for (int i = 0; i < digits.length; i++) {
+      if (i > 0 && i % 4 == 0) {
+        buffer.write(' ');
+      }
+
+      buffer.write(i < 6 ? '*' : digits[i]);
+    }
+
+    return TextSpan(
+      style: style,
+      text: buffer.toString(),
+    );
+  }
+}
+
+/// Formats the card number into groups of four digits.
+class CardNumberFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
+
+    if (digits.length > 16) {
+      return oldValue;
+    }
+
+    final buffer = StringBuffer();
+
+    for (int i = 0; i < digits.length; i++) {
+      if (i > 0 && i % 4 == 0) {
+        buffer.write(' ');
+      }
+
+      buffer.write(digits[i]);
+    }
+
+    final formatted = buffer.toString();
+
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(
+        offset: formatted.length,
+      ),
+      composing: TextRange.empty,
+    );
+  }
+}
+
+/// Formats expiry date as MM/YY.
 class ExpiryDateFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
-    final digits = newValue.text.replaceAll('/', '');
+    final digits = newValue.text.replaceAll(RegExp(r'\D'), '');
 
     if (digits.length > 4) {
       return oldValue;
@@ -149,6 +222,7 @@ class ExpiryDateFormatter extends TextInputFormatter {
       selection: TextSelection.collapsed(
         offset: formatted.length,
       ),
+      composing: TextRange.empty,
     );
   }
 }
