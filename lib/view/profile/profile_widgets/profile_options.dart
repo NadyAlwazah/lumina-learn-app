@@ -45,7 +45,9 @@ class ProfileOptions extends StatelessWidget {
           ProfileList(
             title: AppStrings.security,
             icon: AppIcons.security,
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(AppRoutes.kSecurity);
+            },
           ),
           ProfileList(
             title: AppStrings.language,
