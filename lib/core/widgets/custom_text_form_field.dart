@@ -21,7 +21,7 @@ class CustomTextFormField extends StatefulWidget {
     this.readOnly = false,
     this.fillColor = AppColors.textFieldColor,
     this.borderRadius = 12,
-    borderColor,
+    borderColor, this.style,
   });
   final String hintText;
   final Widget? prefixIcon;
@@ -32,6 +32,7 @@ class CustomTextFormField extends StatefulWidget {
   final String? Function(String?)? validator;
   final TextEditingController? controller;
   final TextStyle? hintStyle;
+  final TextStyle? style;
   final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String>? onChanged;
   final bool readOnly;
@@ -53,6 +54,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      style:widget.style,
       readOnly: widget.readOnly,
       onChanged: widget.onChanged,
       controller: widget.controller,

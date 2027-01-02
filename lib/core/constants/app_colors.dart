@@ -28,6 +28,8 @@ abstract final class AppColors {
   // Light green color - Gradient
   static const Color gradientLightGreen = Color(0xFFE8FCD9);
 
+  static const Color gradientCyan = Color(0xFFD5F5FA);
+
   // Rating color - Orange
   static const Color ratingColor = Color(0xFFD98A15);
   static const Color ratingBackgroundColor = Color(0xFFFEF3DC);
@@ -77,15 +79,53 @@ abstract final class AppGradients {
     colors: [AppColors.white, AppColors.gradientMint],
   );
 
-  static const LinearGradient splashGradient = LinearGradient(
-    begin: Alignment(-1.67, -0.33),
-    end: Alignment(1.67, 0.33),
-    stops: [0.0, 0.6, 1.0],
-    colors: [AppColors.primary, Color(0xFF047857), AppColors.secondary],
+  
+  // tag Gradient
+  static const LinearGradient tagGradient = LinearGradient(
+  colors: [AppColors.gradientMint, AppColors.gradientBlue],
+);
+  // card Gradient
+ static const LinearGradient cardGradient = LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  stops: [0.0, 0.6, 1.0],
+  colors: [AppColors.white, AppColors.white, AppColors.gradientBlue],
+);
+
+  
+ //Profile photo&Info container backgroundcolor
+   static const LinearGradient profileContainer = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: [0.0, 0.5, 1.0],
+    colors: [AppColors.white, AppColors.gradientMint, AppColors.gradientBlue],
   );
-  static const LinearGradient Gradient = LinearGradient(
-    begin: Alignment(-1.67, -0.33),
-    end: Alignment(1.67, 0.33),
-    colors: [AppColors.gradientMint, AppColors.white, AppColors.gradientBlue],
-  );
+
+  // Popular Course Card Gradients
+  static const List<LinearGradient> popularCourseGradients = [
+    LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [AppColors.white, AppColors.gradientMint],
+    ),
+    LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [AppColors.white, AppColors.gradientBlue],
+    ),
+    LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [AppColors.white, AppColors.gradientLightGreen],
+    ),
+    LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [AppColors.white, AppColors.gradientCyan],
+    ),
+  ];
+
+  static LinearGradient courseGradientAt(int index) {
+    return popularCourseGradients[index % popularCourseGradients.length];
+  }
 }

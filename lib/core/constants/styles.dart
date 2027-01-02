@@ -4,7 +4,6 @@ import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_constants.dart';
 
 abstract final class Styles {
-  //! Font Sizes
 
   static double get s10 => 10;
   static double get s11 => 11;
@@ -22,8 +21,8 @@ abstract final class Styles {
   static double get s34 => 34;
   static double get s40 => 40;
 
-  //! Playfair - Main Titles
 
+  //! Playfair - Main Titles
   static TextStyle textStylePlayfair({
     double fontSize = 28,
     FontWeight fontWeight = FontWeight.w700,
@@ -50,7 +49,6 @@ abstract final class Styles {
   }
 
   //! Playfair - Numbers : المائلة
-
   static TextStyle textStylePlayfairNumbers({
     double fontSize = 20,
     FontWeight fontWeight = FontWeight.w600,
@@ -97,7 +95,7 @@ abstract final class Styles {
     double letterSpacing = 0.1,
   }) {
     return TextStyle(
-      fontFamily: AppConstants.alata,
+      fontFamily: AppConstants.splineSansMono,
       fontSize: fontSize.sp,
       fontWeight: FontWeight.w400,
       color: color,
