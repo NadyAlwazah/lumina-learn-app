@@ -6,9 +6,9 @@ class AppImages {
   static const String graphicDesignAdvanced =
       '${_images}graphic_design_advanced.png';
   static const String instructorAvatar = '${_images}instructor_avatar.png';
-static const String reviewerAvatar = '${_images}reviewer_avatar.png';
+  static const String reviewerAvatar = '${_images}reviewer_avatar.png';
 
-  // static const String mentor = '${_images}mentor.png';
+  static const String mentor = '${_images}mentor.png';
 
   static const String personalBranding =
       '${_images}Build_personal_branding.png';

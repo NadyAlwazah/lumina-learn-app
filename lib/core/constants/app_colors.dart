@@ -79,22 +79,20 @@ abstract final class AppGradients {
     colors: [AppColors.white, AppColors.gradientMint],
   );
 
-  
   // tag Gradient
   static const LinearGradient tagGradient = LinearGradient(
-  colors: [AppColors.gradientMint, AppColors.gradientBlue],
-);
+    colors: [AppColors.gradientMint, AppColors.gradientBlue],
+  );
   // card Gradient
- static const LinearGradient cardGradient = LinearGradient(
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-  stops: [0.0, 0.6, 1.0],
-  colors: [AppColors.white, AppColors.white, AppColors.gradientBlue],
-);
+  static const LinearGradient cardGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: [0.0, 0.6, 1.0],
+    colors: [AppColors.white, AppColors.white, AppColors.gradientBlue],
+  );
 
-  
- //Profile photo&Info container backgroundcolor
-   static const LinearGradient profileContainer = LinearGradient(
+  //Profile photo&Info container backgroundcolor
+  static const LinearGradient profileContainer = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     stops: [0.0, 0.5, 1.0],
@@ -125,7 +123,7 @@ abstract final class AppGradients {
     ),
   ];
 
-  static LinearGradient courseGradientAt(int index) {
+  static LinearGradient cardGradientAt(int index) {
     return popularCourseGradients[index % popularCourseGradients.length];
   }
 }

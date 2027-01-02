@@ -77,7 +77,9 @@ class HomeView extends GetView<HomeController> {
                   () => TopMentorsSection(
                     mentors: controller.topMentors.toList(),
                     onMentorTap: (mentor) {},
-                    onSeeAllTap: () {},
+                    onSeeAllTap: () {
+                      Get.toNamed(AppRoutes.kMentors);
+                    },
                   ),
                 ),
 

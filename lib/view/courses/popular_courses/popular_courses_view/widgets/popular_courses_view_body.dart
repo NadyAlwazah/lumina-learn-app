@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_padding.dart';
 import 'package:lumina/core/constants/app_strings.dart';
-import 'package:lumina/core/constants/styles.dart';
+import 'package:lumina/core/widgets/search_results_header.dart';
 import 'package:lumina/view/courses/popular_courses/controller/popular_courses_controller.dart';
 import 'package:lumina/view/courses/popular_courses/popular_courses_view/widgets/popular_course_list.dart';
 import 'package:lumina/view/home/home_view/widgets/course_filter_list.dart';
@@ -47,38 +46,9 @@ class PopularCoursesViewBody extends GetView<PopularCoursesController> {
               return const SliverToBoxAdapter(child: SizedBox.shrink());
             }
             return SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: '${AppStrings.resultsFor} ',
-                              style: Styles.textStyleAlata(
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                            TextSpan(
-                              text: '“$query”',
-                              style: Styles.textStyleAlata(
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          ],
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Text(
-                      AppStrings.mostPopular,
-                      style: Styles.textStyleAlata(color: AppColors.secondary),
-                    ),
-                  ],
-                ),
+              child: SearchResultsHeader(
+                query: query,
+                sortLabel: AppStrings.mostPopular,
               ),
             );
           }),

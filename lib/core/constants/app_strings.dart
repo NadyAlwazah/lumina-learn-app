@@ -16,11 +16,7 @@ class AppStrings {
   static const String enrollCourse = 'Enroll Course';
   static const String mins = 'Mins';
   static const String section = 'Section';
- 
 
-  
-  
-  
   /// Account Ready
   static const String congratulations = 'Congratulations!';
   static const String accountReadyDescription =
@@ -50,8 +46,7 @@ class AppStrings {
   static const String confirmPassword = 'Confirm Password';
   static const String pleaseConfirmPassword = 'Please confirm your password';
   static const String passwordsDoNotMatch = 'Passwords do not match';
-  
-  
+
   /// Edit Profile
   static const String editProfile = 'Edit Profile';
   static const String fullName = 'Full Name';
@@ -59,9 +54,6 @@ class AppStrings {
   static const String dateOfBirth = 'Date of Birth';
   static const String email = 'Email';
   static const String phoneNum = 'Phone Number';
-
-
-  
 
   // Notification Settings
   static const String notification = 'Notification';
@@ -88,11 +80,11 @@ class AppStrings {
   static const String paymentOption = 'Payment Option';
   static const String editeProfile = 'Edit Profile';
   static const String instructor = 'Instructor';
-static const String whatYouGet = 'What You’ll Get';
-static const String studentReviews = 'Student Reviews';
-static const String allDevices = 'All Devices';
-static const String critiques = 'Critiques';
-static const String certificate = 'Certificate';
+  static const String whatYouGet = 'What You’ll Get';
+  static const String studentReviews = 'Student Reviews';
+  static const String allDevices = 'All Devices';
+  static const String critiques = 'Critiques';
+  static const String certificate = 'Certificate';
 
   /// New Card
   static const String lumina = 'LUMINA PAY';
@@ -126,6 +118,9 @@ static const String certificate = 'Certificate';
 
   /// Mentors
   static const String mentors = 'Mentors';
+  static const String topRated = 'Top Rated';
+  static const String noMentorsFound = 'No mentors found';
+  static const String available = 'Available';
 
   /// All Category
   static const String allCategory = "All Category";

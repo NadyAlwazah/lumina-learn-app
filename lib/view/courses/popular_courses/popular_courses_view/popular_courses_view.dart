@@ -52,7 +52,6 @@ class PopularCoursesView extends GetView<PopularCoursesController> {
                           ),
                         )
                       : CircleIcon(
-                          backgroundColor: Colors.white,
                           borderColor: AppColors.border,
                           onPressed: controller.openSearch,
                           child: Icon(Icons.search, size: AppSize.icon18),

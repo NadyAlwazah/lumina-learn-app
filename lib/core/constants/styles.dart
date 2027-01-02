@@ -4,7 +4,6 @@ import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_constants.dart';
 
 abstract final class Styles {
-
   //! Font Sizes
   static double get s10 => 10.sp;
   static double get s11 => 11.sp;
@@ -21,7 +20,6 @@ abstract final class Styles {
   static double get s32 => 32.sp;
   static double get s34 => 34.sp;
   static double get s40 => 40.sp;
-
 
   //! Playfair - Main Titles
   static TextStyle textStylePlayfair({
@@ -94,11 +92,12 @@ abstract final class Styles {
     Color color = AppColors.textSecondary,
     double height = 1.5,
     double letterSpacing = 0.1,
+    FontWeight? fontWeight = FontWeight.w400,
   }) {
     return TextStyle(
       fontFamily: AppConstants.splineSansMono,
       fontSize: fontSize.sp,
-      fontWeight: FontWeight.w400,
+      fontWeight: fontWeight,
       color: color,
       height: height,
       letterSpacing: letterSpacing,

@@ -25,7 +25,7 @@ class CourseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppSize.radius32);
-    final gradient = AppGradients.courseGradientAt(index);
+    final gradient = AppGradients.cardGradientAt(index);
 
     return Material(
       color: Colors.transparent,
