@@ -12,7 +12,10 @@ import 'package:lumina/view/courses/course_details/course_details_view/widgets/c
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/enroll_bar.dart';
 
 class CourseDetailsView extends GetView<CourseDetailsController> {
-  const CourseDetailsView({super.key});
+  final String courseId;
+  CourseDetailsView({super.key, required this.courseId}) {
+    controller.loadCourseDetails(courseId);
+  }
 
   @override
   Widget build(BuildContext context) {

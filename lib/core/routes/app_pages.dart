@@ -51,10 +51,16 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.kSignup,
-      page: () => const Scaffold(body: Center(child: Text('Sign Up'))),
-    GetPage(name: AppRoutes.kSplash, page: () => const SplashView()),
-    GetPage(name: AppRoutes.kNotificationSettings, page: () => const NotificationSettingsView()
+      page: () => const Scaffold(body: Center(child: Text('Sign Up')))),
+
+    GetPage(name: AppRoutes.kSplash,
+     page: () => const SplashView() , 
+     binding: SplashBinding()),
+
+    GetPage(name: AppRoutes.kNotificationSettings,
+     page: () => const NotificationSettingsView()
     ,binding:NotificationSettingsBinding()),
+
     GetPage(
       name: AppRoutes.kEditeProfile,
       page: () => const EditProfileView(),
@@ -68,8 +74,9 @@ class AppPages {
         GetPage(name: AppRoutes.kProfile,
          page: () => const ProfileView(),
          binding: ProfileBinding(),),
+
          GetPage(name: AppRoutes.kCourseDetails,
-         page: () => const CourseDetailsView(),
+         page: () =>  CourseDetailsView(courseId: Get.arguments as String ),
          binding: CourseDetailsBinding(),),
 
     GetPage(

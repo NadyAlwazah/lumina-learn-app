@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
+
+  
   // Primary brand color - Dark green
   static const Color primary = Color(0xFF005D42);
 

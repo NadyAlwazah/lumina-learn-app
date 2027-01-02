@@ -10,7 +10,6 @@ import 'package:lumina/core/routes/app_routes.dart';
 import 'package:lumina/core/widgets/custom_app_bar.dart';
 import 'package:lumina/core/widgets/custom_botton/custom_button.dart';
 import 'package:lumina/view/auth/password_section/forget_password_view/widget/recovery_method_card.dart';
-import 'package:lumina/view/auth/password_section/verify_forget_password_section/verify_password_view/verify_forget_password_screen.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
