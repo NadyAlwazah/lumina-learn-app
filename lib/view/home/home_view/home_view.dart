@@ -61,7 +61,9 @@ class HomeView extends GetView<HomeController> {
 
                     onCategorySelected: controller.selectCourseCategory,
 
-                    onCourseTap: (course) {},
+                    onCourseTap: (course) {
+                      Get.toNamed(AppRoutes.kCourseDetails, arguments: course.id);
+                    },
 
                     onBookmarkTap: controller.toggleCourseBookmark,
 

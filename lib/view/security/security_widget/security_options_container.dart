@@ -33,6 +33,7 @@ class SecurityOptionsContainer extends GetView<SecurityController> {
             ),
           ),
            AppGap.h16,
+           // not responsive 
           Divider(color: AppColors.border,height: 1,),
           AppGap.h16,
           Obx(

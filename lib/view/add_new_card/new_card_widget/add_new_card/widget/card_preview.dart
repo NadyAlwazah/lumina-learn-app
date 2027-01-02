@@ -20,6 +20,7 @@ class CardPreview extends GetView<AddNewCardController> {
       return Container(
         width: double.infinity,
         height: 210.h,
+        // 20 ???? not responsive : use 
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
           gradient: AppGradients.buttonGradient,
@@ -34,6 +35,7 @@ class CardPreview extends GetView<AddNewCardController> {
               children: [
                 SvgPicture.asset(
                  AppIcons.folderAddNewCardSvg,
+                 // deprecated 
                   color: Colors.white,
                  
                 ),
@@ -41,7 +43,7 @@ class CardPreview extends GetView<AddNewCardController> {
                   AppStrings.lumina,
                  
                   style:Styles.textStyleSplineSansMonoNumbers(fontSize: 11,
-                  fontWeight: FontWeight(500),
+                  fontWeight:const FontWeight(500),
                   color:AppColors.textFieldColor ,
                   )
                 ),

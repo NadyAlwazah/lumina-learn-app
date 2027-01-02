@@ -5,8 +5,9 @@ import 'package:lumina/core/constants/app_size.dart';
 import 'package:lumina/core/constants/styles.dart';
 import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/core/constants/app_strings.dart';
-import 'package:lumina/core/widgets/app_segmented_tab_bar/circle_icon_button.dart';
-import 'package:lumina/view/courses/course_details/course_section_model.dart';
+import 'package:lumina/core/widgets/circle_icon.dart';
+
+import 'package:lumina/view/courses/course_details/course_details_model/course_section_model.dart';
 
 
 
@@ -116,14 +117,18 @@ class LessonTile extends StatelessWidget {
                   ),
                 ),
                 AppGap.w8,
-                CircleIconButton(
-                  size: 36,
-                  icon: style.icon,
-                  gradient: style.actionGradient,
-                  backgroundColor: style.actionColor,
-                  iconColor: locked ? AppColors.textSecondary : AppColors.white,
-                  onTap: onTap,
-                ),
+                CircleIcon(
+  circleSize: 36,
+  
+  gradient: style.actionGradient,
+  backgroundColor: style.actionColor,
+  iconColor: locked ? AppColors.textSecondary : AppColors.white,
+  onPressed: onTap,
+  child: Icon(
+    style.icon,
+    size: AppSize.icon18,
+  ),
+),
               ],
             ),
           ),

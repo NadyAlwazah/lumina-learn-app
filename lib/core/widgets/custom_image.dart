@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lumina/core/constants/app_colors.dart';
 
-/// صورة من رابط أو asset، مع بديل إذا فشل التحميل.
-class AppImage extends StatelessWidget {
-  const AppImage(this.source, {super.key, this.width, this.height});
+
+class CustomImage extends StatelessWidget {
+  const CustomImage(this.source, {super.key, this.width, this.height});
 
   final String source;
   final double? width, height;

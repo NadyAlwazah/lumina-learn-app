@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_strings.dart';
-
 import 'package:lumina/core/constants/app_images.dart';
 import 'package:lumina/models/course_model.dart';
 import 'package:lumina/models/instructor_model.dart';
+import 'package:lumina/view/courses/course_details/course_details_model/course_section_model.dart';
 import 'package:lumina/view/courses/course_details/course_details_model/course_ui_models.dart';
-import 'package:lumina/view/courses/course_details/course_section_model.dart';
 
 
 class CourseDetailsController extends GetxController {
@@ -120,6 +119,10 @@ class CourseDetailsController extends GetxController {
   void toggleBookmark() => course.value = course.value.copyWith(
     isBookmarked: !course.value.isBookmarked,
   );
+  
+  void loadCourseDetails(String courseId) {
+    // ToDo : Load course details from API or database using the courseId
+  }
 
   void messageInstructor() {
     // TODO: فتح المحادثة
