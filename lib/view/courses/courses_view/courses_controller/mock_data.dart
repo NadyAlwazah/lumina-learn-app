@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+import 'package:lumina/view/courses/courses_view/courses_model/courses_model.dart';
+
+abstract final class CoursesMockData {
+  static const List<CourseModel> courses = [
+    CourseModel(
+      id: 1,
+      title: 'Intro to UI/UX Design',
+      category: 'UI/UX Design',
+      image: 'assets/images/courses/ui_ux.png',
+      rating: 4.8,
+      duration: '3h 06m',
+      completedLessons: 93,
+      totalLessons: 125,
+      status: CourseStatus.ongoing,
+      categoryColor: Color(0xFF087A50),
+      categoryBackground: Color(0xFFDDF8E9),
+      cardGradient: [Color(0xFFF0FFF5), Color(0xFFD7F9E9)],
+      progressColor: Color(0xFF27B8CE),
+    ),
+
+    CourseModel(
+      id: 2,
+      title: '3D Blender & Spatial UI',
+      category: '3D & Motion',
+      image: 'assets/images/courses/blender.png',
+      rating: 4.6,
+      duration: '2h 46m',
+      completedLessons: 56,
+      totalLessons: 98,
+      status: CourseStatus.ongoing,
+      categoryColor: Color(0xFF006399),
+      categoryBackground: Color(0xFFDFF0FF),
+      cardGradient: [Color(0xFFEAF7FF), Color(0xFFDDEFFF)],
+      progressColor: Color(0xFF159DCB),
+    ),
+
+    CourseModel(
+      id: 3,
+      title: 'Modern Web Architecture',
+      category: 'Web Dev',
+      image: 'assets/images/courses/web.png',
+      rating: 4.7,
+      duration: '1h 58m',
+      completedLessons: 12,
+      totalLessons: 31,
+      status: CourseStatus.ongoing,
+      categoryColor: Color(0xFF087A50),
+      categoryBackground: Color(0xFFE8FCD9),
+      cardGradient: [Color(0xFFF5FFE9), Color(0xFFE8FCD9)],
+      progressColor: Color(0xFF10A779),
+    ),
+
+    CourseModel(
+      id: 4,
+      title: 'WordPress Website Dev',
+      category: 'Web Development',
+      image: 'assets/images/courses/wordpress.png',
+      rating: 3.9,
+      duration: '1h 58m',
+      completedLessons: 31,
+      totalLessons: 31,
+      status: CourseStatus.completed,
+      categoryColor: Color(0xFF96630B),
+      categoryBackground: Color(0xFFFFF2D9),
+      cardGradient: [Color(0xFFFFF8E9), Color(0xFFFFF0D5)],
+      progressColor: Color(0xFFE49A13),
+    ),
+
+    CourseModel(
+      id: 5,
+      title: 'Learn UX User Persona',
+      category: 'UX/UI Design',
+      image: 'assets/images/courses/persona.png',
+      rating: 4.9,
+      duration: '2h 15m',
+      completedLessons: 36,
+      totalLessons: 36,
+      status: CourseStatus.completed,
+      categoryColor: Color(0xFF087A50),
+      categoryBackground: Color(0xFFE8FCD9),
+      cardGradient: [Color(0xFFF5FFE9), Color(0xFFE8FCD9)],
+      progressColor: Color(0xFF10A779),
+    ),
+  ];
+}
