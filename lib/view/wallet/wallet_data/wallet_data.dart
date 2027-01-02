@@ -2,7 +2,8 @@
 import 'package:lumina/core/constants/app_images.dart';
 
 class TransactionsData {
-  static final List<TransactionModel> transactions = [
+  // not final 
+  static const List<TransactionModel> transactions = [
     TransactionModel(
       id: '1',
       title: 'Build Personal Branding',

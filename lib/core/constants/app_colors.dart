@@ -125,7 +125,7 @@ abstract final class AppGradients {
     ),
   ];
 
-  static LinearGradient courseGradientAt(int index) {
+  static LinearGradient cardGradientAt(int index) {
     return popularCourseGradients[index % popularCourseGradients.length];
   }
 }

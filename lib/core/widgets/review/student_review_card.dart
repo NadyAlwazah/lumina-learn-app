@@ -4,7 +4,7 @@ import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_size.dart';
 import 'package:lumina/core/constants/styles.dart';
 import 'package:lumina/core/constants/app_gap.dart';
-import 'package:lumina/core/widgets/app_image.dart';
+import 'package:lumina/core/widgets/custom_image.dart';
 import 'package:lumina/core/widgets/rating_badge.dart';
 
 class StudentReviewCard extends StatelessWidget {
@@ -52,7 +52,7 @@ class StudentReviewCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  ClipOval(child: AppImage(avatar, width: 40.r, height: 40.r)),
+                  ClipOval(child: CustomImage(avatar, width: 40.r, height: 40.r)),
                   AppGap.w8,
                   Expanded(
                     child: Column(

@@ -39,7 +39,7 @@ class AddNewCardView extends GetView<AddNewCardController> {
       bottomNavigationBar: Container(
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
-        decoration: BoxDecoration(
+        decoration:const BoxDecoration(
           color: Colors.white,
           border: Border(
             top: BorderSide(color: AppColors.textFieldColor, width: 1),

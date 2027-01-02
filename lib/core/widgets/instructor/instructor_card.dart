@@ -4,8 +4,8 @@ import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_size.dart';
 import 'package:lumina/core/constants/styles.dart';
 import 'package:lumina/core/constants/app_gap.dart';
-import 'package:lumina/core/widgets/app_image.dart';
-import 'package:lumina/core/widgets/app_segmented_tab_bar/circle_icon_button.dart';
+import 'package:lumina/core/widgets/circle_icon.dart';
+import 'package:lumina/core/widgets/custom_image.dart';
 
 
 class InstructorCard extends StatelessWidget {
@@ -45,7 +45,7 @@ class InstructorCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(AppSize.radius14),
-                child: AppImage(image, width: 56.r, height: 56.r),
+                child: CustomImage(image, width: 56.r, height: 56.r),
               ),
               AppGap.w12,
               Expanded(
@@ -59,12 +59,16 @@ class InstructorCard extends StatelessWidget {
               ),
               if (onMessage != null) ...[
                 AppGap.w8,
-                CircleIconButton(
-                  icon: Icons.chat_bubble_outline,
-                  backgroundColor: AppColors.gradientMint,
-                  iconColor: AppColors.primary,
-                  onTap: onMessage,
-                ),
+                CircleIcon(
+  circleSize: 40,
+  backgroundColor: AppColors.gradientMint,
+  iconColor: AppColors.primary,
+  onPressed: onMessage,
+  child:  Icon(
+    Icons.chat_bubble_outline,
+    size: AppSize.icon18,
+  ),
+),
               ],
             ],
           ),

@@ -13,7 +13,9 @@ class TransactionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(padding:EdgeInsets.all(10),
+    return Container(
+      // not responsive
+      padding:EdgeInsets.all(10),
       decoration: BoxDecoration(
   gradient: LinearGradient(
     colors: [
@@ -39,6 +41,7 @@ class TransactionCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // not responsive
                 SizedBox(height: 5,),
                 Text(
                   transaction.title,
@@ -78,6 +81,8 @@ AppGap.h4,
                    
                   ),
                 ),
+                
+                // not responsive
                 SizedBox(height: 5,)
               ],
             ),

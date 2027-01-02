@@ -7,7 +7,7 @@ import 'package:lumina/core/constants/app_images.dart';
 import 'package:lumina/models/course_model.dart';
 import 'package:lumina/models/instructor_model.dart';
 import 'package:lumina/view/courses/course_details/course_details_model/course_ui_models.dart';
-import 'package:lumina/view/courses/course_details/course_section_model.dart';
+import 'package:lumina/view/courses/course_details/course_details_model/course_section_model.dart';
 
 
 class CourseDetailsController extends GetxController {
