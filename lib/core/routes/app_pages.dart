@@ -13,6 +13,8 @@ import 'package:lumina/view/lets_in/lets_in_binding/lets_in_binding.dart';
 import 'package:lumina/view/lets_in/lets_in_view/lets_in_view.dart';
 import 'package:lumina/view/onboarding/onboarding_bindings/onboarding_binding.dart';
 import 'package:lumina/view/onboarding/onboarding_view/onboarding_view.dart';
+import 'package:lumina/view/payment_options/bindings/payment_options_binding.dart';
+import 'package:lumina/view/payment_options/payment_options_view/payment_options_view.dart';
 import 'package:lumina/view/splash/splash_binding/splash_binding.dart';
 import 'package:lumina/view/courses/course_details/course_details_binding/course_details_binding.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/course_details_view.dart';
@@ -109,6 +111,12 @@ class AppPages {
       name: AppRoutes.kPopularCourses,
       page: () => const PopularCoursesView(),
       binding: PopularCoursesBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.kPayOptions,
+      page: () => const PaymentOptionsView(),
+      binding: PaymentMethodBinding(),
+    
     ),
   ];
 }

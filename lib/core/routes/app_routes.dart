@@ -26,4 +26,5 @@ abstract class AppRoutes {
   static const String kPopularCourses = '/popular_courses';
   static const String kMentors = '/mentors';
   static const String kAllCategory = '/all_category';
+  static const String kPayOptions = '/pay_options';
 }

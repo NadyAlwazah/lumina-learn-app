@@ -24,7 +24,7 @@ class LuminaLearnApp extends StatelessWidget {
       builder: (context, child) => GetMaterialApp(
         debugShowCheckedModeBanner: false,
         initialBinding: InitializeBinding(),
-        initialRoute: AppRoutes.kBottomBar,
+        initialRoute: AppRoutes.kPayOptions,
         getPages: AppPages.getPages,
       ),
     );
