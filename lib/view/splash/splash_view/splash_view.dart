@@ -19,7 +19,9 @@ class SplashView extends GetView<SplashController> {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(gradient: AppGradients.splashGradient),
+        decoration: const BoxDecoration(
+          gradient: AppGradients.darkBackgroundGradient,
+        ),
         child: SafeArea(
           child: CustomScrollView(
             slivers: [

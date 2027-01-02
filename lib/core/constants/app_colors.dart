@@ -83,4 +83,9 @@ abstract final class AppGradients {
     stops: [0.0, 0.6, 1.0],
     colors: [AppColors.primary, Color(0xFF047857), AppColors.secondary],
   );
+  static const LinearGradient Gradient = LinearGradient(
+    begin: Alignment(-1.67, -0.33),
+    end: Alignment(1.67, 0.33),
+    colors: [AppColors.gradientMint, AppColors.white, AppColors.gradientBlue],
+  );
 }
