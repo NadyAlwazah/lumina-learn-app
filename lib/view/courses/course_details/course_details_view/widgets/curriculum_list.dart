@@ -3,7 +3,7 @@ import 'package:lumina/core/constants/app_colors.dart';
 import 'package:lumina/core/constants/app_gap.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/lesson_tile.dart';
 import 'package:lumina/view/courses/course_details/course_details_view/widgets/section_header.dart';
-import 'package:lumina/view/courses/course_details/course_section_model.dart';
+import 'package:lumina/view/courses/course_details/course_details_model/course_section_model.dart';
 
 class CurriculumList extends StatelessWidget {
   const CurriculumList({super.key, required this.sections, required this.onLessonTap});

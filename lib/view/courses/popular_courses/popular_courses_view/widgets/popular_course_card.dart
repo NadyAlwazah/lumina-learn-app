@@ -23,7 +23,7 @@ class PopularCourseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gradient = AppGradients.courseGradientAt(index);
+    final gradient = AppGradients.cardGradientAt(index);
 
     final radius = BorderRadius.circular(AppSize.radius32);
 

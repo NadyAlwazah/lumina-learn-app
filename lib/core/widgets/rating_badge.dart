@@ -10,29 +10,36 @@ class RatingBadge extends StatelessWidget {
     super.key,
     required this.rating,
     this.color = AppColors.ratingColor,
-    this.backgroundColor = AppColors.ratingBackgroundColor,
+    this.backgroundColor,
     this.textColor = AppColors.textPrimary,
+    this.textStyle,
+    this.starSize,
   });
 
   final double rating;
-  final Color color, backgroundColor, textColor;
+  final Color color, textColor;
+  final Color? backgroundColor;
+  final TextStyle? textStyle;
+  final double? starSize;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: AppSize.s8, vertical: 3.h),
       decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(AppSize.radius9999),
+        color: backgroundColor ?? AppColors.ratingBackgroundColor,  
+        borderRadius: backgroundColor != null
+            ? BorderRadius.circular(AppSize.radius9999)
+            : null,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star_rounded, color: color, size: AppSize.icon14),
+          Icon(Icons.star_rounded, color: color, size: starSize ?? AppSize.icon14),
           AppGap.w4,
           Text(
             rating.toStringAsFixed(1),
-            style: Styles.textStyleSplineSansMonoNumbers(color: textColor),
+            style: textStyle ?? Styles.textStyleSplineSansMonoNumbers(color: textColor),
           ),
         ],
       ),
